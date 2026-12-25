@@ -186,7 +186,38 @@ html[data-theme="v2"] .tab-btn[aria-selected="true"]{color:#0b1522}
 .approve-step b{display:block;color:var(--navy);margin-bottom:4px}
 .approve-step span{color:var(--muted);font-size:.9rem}
 @media(max-width:900px){.spec-grid{grid-template-columns:1fr}.approve-flow{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.approve-flow{grid-template-columns:1fr}.tab-btn{flex:1;padding:10px 8px}}
+@media(max-width:640px){.approve-flow{grid-template-columns:1fr}.tab-btn{flex:1 1 42%;padding:10px 8px}}
+
+/* agent outputs */
+.checkpoints{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
+.checkpoint{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.checkpoint b{display:block;color:var(--navy);font-size:.92rem;margin-bottom:3px}
+.checkpoint span{color:var(--muted);font-size:.85rem}
+.output-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.output-filter span{font-size:.82rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.filter-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:700;font-size:.9rem}
+.filter-btn[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.output-agent{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:14px}
+.output-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.output-head h3{margin:0;font-family:var(--serif);font-size:1.35rem;color:var(--navy)}
+.output-head .role{color:var(--muted);font-size:.88rem}
+.output-head .pill{margin-left:auto}
+.ticket-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ticket-grid.single{grid-template-columns:1fr}
+.ticket-block{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.ticket-block[hidden]{display:none}
+.ticket-block h4{margin:0 0 12px;font-size:.95rem;color:var(--navy);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ticket-block dl{margin:0;display:grid;gap:11px}
+.ticket-block dt{font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--teal)}
+.ticket-block dd{margin:2px 0 0;color:var(--ink);font-size:.92rem}
+.ticket-block dd .muted{color:var(--muted)}
+.mistake-bar{margin-top:14px;border:1px solid var(--amber);background:var(--amber-soft);border-radius:14px;padding:14px 18px;font-size:.92rem}
+.mistake-bar b{color:var(--navy)}
+.honest-note{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 22px;margin-bottom:18px}
+.honest-note h3{margin:0 0 4px;font-family:var(--serif);font-size:1.2rem;color:var(--navy)}
+.honest-note p{margin:0;color:var(--muted);font-size:.93rem}
+@media(max-width:900px){.checkpoints{grid-template-columns:repeat(2,1fr)}.ticket-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.checkpoints{grid-template-columns:1fr}.output-agent{padding:18px}.output-head .pill{margin-left:0}}
 @media(max-width:900px){
   .pipe{grid-template-columns:repeat(4,1fr)}
   .kpis{grid-template-columns:repeat(2,1fr)}
@@ -241,6 +272,7 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
 <nav class="tabs wrap" role="tablist" aria-label="Dashboard sections">
   <button class="tab-btn" role="tab" data-tab="overview" aria-selected="true" type="button">Overview</button>
   <button class="tab-btn" role="tab" data-tab="specs" aria-selected="false" type="button">📋 Specs</button>
+  <button class="tab-btn" role="tab" data-tab="outputs" aria-selected="false" type="button">🤖 Agent Outputs</button>
   <button class="tab-btn" role="tab" data-tab="approve" aria-selected="false" type="button">✓ Approve in app</button>
 </nav>
 
@@ -273,7 +305,7 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
 
   <!-- Agents -->
   <section aria-labelledby="agents-h">
-    <div class="sec-head"><h2 id="agents-h">Agents</h2><p>The real agent is Astro, coordinating sub-agents per role. You see them here in the dashboard — specs, statuses and logs. GitHub stays in the backend.</p></div>
+    <div class="sec-head"><h2 id="agents-h">Agents</h2><p>The real agent is Astro, coordinating sub-agents per role. You see them here in the dashboard — specs, statuses and logs. GitHub stays in the backend.</p><button class="link-btn" type="button" data-goto-tab="outputs" style="background:none;border:0;color:var(--teal)">🤖 See each agent's output →</button></div>
     <div class="grid3" id="agents"></div>
   </section>
 
@@ -522,6 +554,159 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
         <div class="spec-meta"><span class="pill grey">Templates live in the private factory repo (backend)</span></div>
       </article>
     </div>
+  </section>
+</div>
+
+<div class="tab-panel" id="panel-outputs" role="tabpanel" hidden>
+  <section aria-labelledby="outputs-h">
+    <div class="sec-head"><h2 id="outputs-h">Agent outputs — who produced what</h2><p>Every agent leaves evidence. If the evidence is missing or wrong, the next checkpoint stops the loop — that is how you spot a mistake without opening GitHub.</p></div>
+
+    <div class="checkpoints" aria-label="Mistake checkpoints">
+      <div class="checkpoint"><b>1 · Spec approval</b><span>Wrong requirement? Caught before any code — you approve the spec (always on high risk).</span></div>
+      <div class="checkpoint"><b>2 · Tests fail = stop</b><span>Broken code? The gate goes red and work returns to the builder. It never reaches you.</span></div>
+      <div class="checkpoint"><b>3 · Reviewer reject</b><span>Code doesn't match the spec? Reviewer sends it back to the builder with notes.</span></div>
+      <div class="checkpoint"><b>4 · You reject</b><span>Summary looks wrong? You reject in the app and nothing merges.</span></div>
+      <div class="checkpoint"><b>5 · Smoke / rollback</b><span>Live app misbehaves? Smoke test catches it; rollback to the previous version is one step.</span></div>
+    </div>
+
+    <div class="honest-note">
+      <h3>One honest note on the gate</h3>
+      <p>For both tickets the <strong style="color:var(--ink)">local tests passed</strong> and are the evidence shown below. The GitHub Actions CI check-runs themselves were <strong style="color:var(--ink)">not verified — GitHub returned 403</strong> when Astro tried to read them, so this page does not claim “CI green” as a checked fact.</p>
+    </div>
+
+    <div class="output-filter" role="group" aria-label="Show outputs for">
+      <span>Show</span>
+      <button class="filter-btn" type="button" data-output-filter="all" aria-pressed="true">Both tickets</button>
+      <button class="filter-btn" type="button" data-output-filter="t1" aria-pressed="false">Ticket #1</button>
+      <button class="filter-btn" type="button" data-output-filter="t2" aria-pressed="false">Ticket #2</button>
+    </div>
+
+    <!-- Coordinator -->
+    <article class="output-agent">
+      <div class="output-head"><div class="avatar" aria-hidden="true">A</div><div><h3>Coordinator — Astro</h3><div class="role">Runs the loop, assigns roles, holds the kill-switch, merges in the backend after your approval</div></div><span class="pill green">✓ Done · both tickets</span></div>
+      <div class="ticket-grid">
+        <div class="ticket-block" data-ticket="t1"><h4>Ticket #1 — first factory app <span class="pill green">✓ Done</span></h4><dl>
+          <div><dt>Input received</dt><dd>Your request to learn the factory by building a real app through the full loop.</dd></div>
+          <div><dt>Output produced</dt><dd>Ticket created (Issue #1), roles assigned, stages tracked, PR #2 merged in the backend after your in-app approval, issue closed.</dd></div>
+          <div><dt>Evidence</dt><dd>Merge commit <span class="mono">ee4902f</span> · Issue #1 closed · stage Complete on this dashboard.</dd></div>
+        </dl></div>
+        <div class="ticket-block" data-ticket="t2"><h4>Ticket #2 — delete-task button <span class="pill green">✓ Done</span></h4><dl>
+          <div><dt>Input received</dt><dd>Your in-app approval to run Ticket #2, with merge approval to stay in app/WhatsApp.</dd></div>
+          <div><dt>Output produced</dt><dd>Tracker sped up to every 2 minutes while it ran, PR #4 brought to you at the Approver stage, merged in the backend after your approval, deployed, tracker back to 15 minutes.</dd></div>
+          <div><dt>Evidence</dt><dd>Merge commit <span class="mono">16302cb</span> · Issue #3 · delete button verified live on the Task Board.</dd></div>
+        </dl></div>
+      </div>
+      <div class="mistake-bar"><b>If the coordinator makes a mistake:</b> every stage is reported to you here and on WhatsApp, so a wrong stage or missing update is visible. The kill-switch halts the loop safely, and nothing merges without your approval — a coordinator error cannot ship code on its own.</div>
+    </article>
+
+    <!-- Spec -->
+    <article class="output-agent">
+      <div class="output-head"><div class="avatar" aria-hidden="true">S</div><div><h3>Spec Agent</h3><div class="role">Turns your request + context pack into a written spec before any code</div></div><span class="pill green">✓ Done · both tickets</span></div>
+      <div class="ticket-grid">
+        <div class="ticket-block" data-ticket="t1"><h4>Ticket #1 — first factory app <span class="pill green">✓ Done</span></h4><dl>
+          <div><dt>Input received</dt><dd>Issue #1 goal: build a first real application through the full factory loop.</dd></div>
+          <div><dt>Output produced</dt><dd>Spec for the Factory Task Board (add + list tasks) and the agent activity dashboard, with tests required and branch-only building.</dd></div>
+          <div><dt>Evidence</dt><dd>Full spec in the <button class="link-btn" type="button" data-goto-tab="specs" style="background:none;border:0;color:var(--teal);min-height:0;padding:0">Specs tab →</button> · risk: low.</dd></div>
+        </dl></div>
+        <div class="ticket-block" data-ticket="t2"><h4>Ticket #2 — delete-task button <span class="pill green">✓ Done</span></h4><dl>
+          <div><dt>Input received</dt><dd>Your request: add a delete button to each task, low risk.</dd></div>
+          <div><dt>Output produced</dt><dd>Spec with 5 acceptance criteria — delete only that task, delete-last shows empty state, add still works, tests for all three — plus out-of-scope list.</dd></div>
+          <div><dt>Evidence</dt><dd>Full spec in the <button class="link-btn" type="button" data-goto-tab="specs" style="background:none;border:0;color:var(--teal);min-height:0;padding:0">Specs tab →</button> · Issue #3 · risk: low, 1 reviewer.</dd></div>
+        </dl></div>
+      </div>
+      <div class="mistake-bar"><b>If the spec agent makes a mistake</b> (wrong or missing acceptance criteria): you read the spec in the Specs tab and approve it before building — always required on high-risk work. A vague ticket stops as “Needs human”; the agent never guesses the requirement.</div>
+    </article>
+
+    <!-- Builder -->
+    <article class="output-agent">
+      <div class="output-head"><div class="avatar" aria-hidden="true">B</div><div><h3>Builder Agent</h3><div class="role">Builds on its own branch, writes tests, opens the pull request — never commits to main</div></div><span class="pill green">✓ Done · both tickets</span></div>
+      <div class="ticket-grid">
+        <div class="ticket-block" data-ticket="t1"><h4>Ticket #1 — first factory app <span class="pill green">✓ Done</span></h4><dl>
+          <div><dt>Input received</dt><dd>The approved spec + repo context pack.</dd></div>
+          <div><dt>Output produced</dt><dd>Factory Task Board app + tests, then the agent activity dashboard, delivered as PR #2.</dd></div>
+          <div><dt>Evidence</dt><dd>Branch <span class="mono">factory/first-app</span> · commits <span class="mono">76b7375</span> (app + tests), <span class="mono">1fb9f4e</span> (dashboard) · PR #2.</dd></div>
+        </dl></div>
+        <div class="ticket-block" data-ticket="t2"><h4>Ticket #2 — delete-task button <span class="pill green">✓ Done</span></h4><dl>
+          <div><dt>Input received</dt><dd>The Ticket #2 spec with its 5 acceptance criteria.</dd></div>
+          <div><dt>Output produced</dt><dd>Delete button on each task row, clean empty state when the last task is deleted, delivered as PR #4.</dd></div>
+          <div><dt>Evidence</dt><dd>PR #4 · merged as <span class="mono">16302cb</span> · delete working on the <a href="https://sabarinathvenkat.github.io/ideas2it-prototype/taskboard.html" target="_blank" rel="noopener">live Task Board ↗</a></dd></div>
+        </dl></div>
+      </div>
+      <div class="mistake-bar"><b>If the builder makes a mistake</b> (wrong feature, broken behaviour): the gate tests fail and the reviewer checks the PR against the spec — either one sends the work back to the builder. You only see it after both pass.</div>
+    </article>
+
+    <!-- Gate -->
+    <article class="output-agent">
+      <div class="output-head"><div class="avatar" aria-hidden="true">G</div><div><h3>Gate / CI</h3><div class="role">Automatic checks on every PR — lint, tests, build, evidence checklist</div></div><span class="pill amber">⚠ Local tests passed · CI unverified</span></div>
+      <div class="ticket-grid">
+        <div class="ticket-block" data-ticket="t1"><h4>Ticket #1 — first factory app <span class="pill green">✓ Tests passed</span></h4><dl>
+          <div><dt>Input received</dt><dd>PR #2 from the builder (app + test file).</dd></div>
+          <div><dt>Output produced</dt><dd>Local tests passed before the PR went to review and approval.</dd></div>
+          <div><dt>Evidence</dt><dd>Test file in commit <span class="mono">76b7375</span> · <span class="muted">GitHub CI check-runs not verified (403) — not claimed as checked.</span></dd></div>
+        </dl></div>
+        <div class="ticket-block" data-ticket="t2"><h4>Ticket #2 — delete-task button <span class="pill green">✓ Tests passed</span></h4><dl>
+          <div><dt>Input received</dt><dd>PR #4 from the builder (delete button + empty state).</dd></div>
+          <div><dt>Output produced</dt><dd>Local tests passed: delete one task, delete the last task, add-task still works.</dd></div>
+          <div><dt>Evidence</dt><dd>3 test cases matching the spec's acceptance criteria · <span class="muted">GitHub CI check-runs not verified (403) — not claimed as checked.</span></dd></div>
+        </dl></div>
+      </div>
+      <div class="mistake-bar"><b>If the code is broken:</b> a failing test turns the gate red and stops the merge — work returns to the builder, not to you. That is the gate doing its job; a red gate is a caught mistake, not a failure of the factory.</div>
+    </article>
+
+    <!-- Reviewer -->
+    <article class="output-agent">
+      <div class="output-head"><div class="avatar" aria-hidden="true">R</div><div><h3>Reviewer Agent</h3><div class="role">Checks the PR against the spec — reviewers scale with risk (low 1, medium 2, high 3 + security)</div></div><span class="pill green">✓ Pass · both tickets</span></div>
+      <div class="ticket-grid">
+        <div class="ticket-block" data-ticket="t1"><h4>Ticket #1 — first factory app <span class="pill green">✓ Pass</span></h4><dl>
+          <div><dt>Input received</dt><dd>PR #2, the spec, and the gate result.</dd></div>
+          <div><dt>Output produced</dt><dd>Review passed — PR cleared to you, the human approver.</dd></div>
+          <div><dt>Evidence</dt><dd>PR #2 reached Approver stage and merged only after your approval (<span class="mono">ee4902f</span>).</dd></div>
+        </dl></div>
+        <div class="ticket-block" data-ticket="t2"><h4>Ticket #2 — delete-task button <span class="pill green">✓ Pass</span></h4><dl>
+          <div><dt>Input received</dt><dd>PR #4, the 5 acceptance criteria, and the passing local tests.</dd></div>
+          <div><dt>Output produced</dt><dd>Review passed — acceptance, risk and code checked; PR #4 presented to you at the Approver stage as low risk.</dd></div>
+          <div><dt>Evidence</dt><dd>Gate + reviewer pass reported to you in the app before you approved the merge (<span class="mono">16302cb</span>).</dd></div>
+        </dl></div>
+      </div>
+      <div class="mistake-bar"><b>If the reviewer finds a problem</b> — or the builder's work doesn't match the spec — the reviewer rejects and the PR goes back to the builder with notes. A rejection is visible here as the stage moving backwards, never silently merged.</div>
+    </article>
+
+    <!-- Approver -->
+    <article class="output-agent">
+      <div class="output-head"><div class="avatar" aria-hidden="true">S</div><div><h3>Approver — Sabari (you)</h3><div class="role">The human gate no agent can take — approve or reject in the app, never in GitHub</div></div><span class="pill green">✓ Approved · both tickets</span></div>
+      <div class="ticket-grid">
+        <div class="ticket-block" data-ticket="t1"><h4>Ticket #1 — first factory app <span class="pill green">✓ Approved</span></h4><dl>
+          <div><dt>Input received</dt><dd>PR #2 summary after gate + reviewer pass.</dd></div>
+          <div><dt>Output produced</dt><dd>You approved in the app; Astro merged in the GitHub backend for you.</dd></div>
+          <div><dt>Evidence</dt><dd>Merge commit <span class="mono">ee4902f</span> · Issue #1 closed.</dd></div>
+        </dl></div>
+        <div class="ticket-block" data-ticket="t2"><h4>Ticket #2 — delete-task button <span class="pill green">✓ Approved</span></h4><dl>
+          <div><dt>Input received</dt><dd>PR #4 summary: delete button + empty state, tests passed, low risk.</dd></div>
+          <div><dt>Output produced</dt><dd>You approved in the app (“Approve and merge Ticket #2 for me”); Astro merged in the backend.</dd></div>
+          <div><dt>Evidence</dt><dd>Merge commit <span class="mono">16302cb</span> · Issue #3 · stage Complete.</dd></div>
+        </dl></div>
+      </div>
+      <div class="mistake-bar"><b>Your safety net:</b> if any agent's summary looks wrong, you reject in the app and nothing merges — the ticket returns to the builder/reviewer with your reason. No approval from you means no production change, ever.</div>
+    </article>
+
+    <!-- Deploy -->
+    <article class="output-agent">
+      <div class="output-head"><div class="avatar" aria-hidden="true">D</div><div><h3>Deploy</h3><div class="role">Merge triggers deployment, then a smoke test on the live app</div></div><span class="pill green">✓ Live · both tickets</span></div>
+      <div class="ticket-grid">
+        <div class="ticket-block" data-ticket="t1"><h4>Ticket #1 — first factory app <span class="pill green">✓ Live</span></h4><dl>
+          <div><dt>Input received</dt><dd>Merged PR #2 (<span class="mono">ee4902f</span>).</dd></div>
+          <div><dt>Output produced</dt><dd>Task Board and agent dashboard deployed; factory loop closed with evidence, stage Complete.</dd></div>
+          <div><dt>Evidence</dt><dd><a href="https://sabarinathvenkat.github.io/ideas2it-prototype/taskboard.html" target="_blank" rel="noopener">Live Task Board ↗</a> · <a href="https://sabarinathvenkat.github.io/ideas2it-prototype/factory.html" target="_blank" rel="noopener">Factory dashboard ↗</a></dd></div>
+        </dl></div>
+        <div class="ticket-block" data-ticket="t2"><h4>Ticket #2 — delete-task button <span class="pill green">✓ Live</span></h4><dl>
+          <div><dt>Input received</dt><dd>Merged PR #4 (<span class="mono">16302cb</span>).</dd></div>
+          <div><dt>Output produced</dt><dd>Task Board redeployed with the delete button and verified live — add a task, delete it.</dd></div>
+          <div><dt>Evidence</dt><dd><a href="https://sabarinathvenkat.github.io/ideas2it-prototype/taskboard.html" target="_blank" rel="noopener">taskboard.html ↗</a> · verified live after deploy, stage Complete.</dd></div>
+        </dl></div>
+      </div>
+      <div class="mistake-bar"><b>If deploy goes wrong:</b> the smoke test on the live link catches it (the feature must actually work where you can tap it), and rollback to the previous version is one step. You verify the same live link yourself — no GitHub needed.</div>
+    </article>
+
   </section>
 </div>
 
@@ -818,11 +1003,11 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
       "Team message + prototype link copied");
   });
 
-  /* ---------- tabs: Overview / Specs / Approve ---------- */
+  /* ---------- tabs: Overview / Specs / Agent Outputs / Approve ---------- */
   var tabBtns = document.querySelectorAll("[data-tab]");
   function showTab(name){
     tabBtns.forEach(function(b){ b.setAttribute("aria-selected", b.getAttribute("data-tab")===name ? "true" : "false"); });
-    ["overview","specs","approve"].forEach(function(n){
+    ["overview","specs","outputs","approve"].forEach(function(n){
       $("panel-"+n).hidden = (n !== name);
     });
     window.scrollTo({top:0, behavior:"smooth"});
@@ -832,6 +1017,21 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
   });
   document.querySelectorAll("[data-goto-tab]").forEach(function(b){
     b.addEventListener("click", function(){ showTab(b.getAttribute("data-goto-tab")); });
+  });
+
+  /* ---------- agent outputs: ticket filter ---------- */
+  var filterBtns = document.querySelectorAll("[data-output-filter]");
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var f = btn.getAttribute("data-output-filter");
+      filterBtns.forEach(function(b){ b.setAttribute("aria-pressed", b===btn ? "true" : "false"); });
+      document.querySelectorAll(".ticket-block").forEach(function(block){
+        block.hidden = (f !== "all" && block.getAttribute("data-ticket") !== f);
+      });
+      document.querySelectorAll(".ticket-grid").forEach(function(grid){
+        grid.classList.toggle("single", f !== "all");
+      });
+    });
   });
   var ct2 = $("copyTicket2");
   if (ct2) ct2.addEventListener("click", function(){

@@ -229,10 +229,11 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
     <h1>The factory floor, at a glance.</h1>
     <p class="lede">Tickets go in one end, reviewed and approved software comes out the other. Agents do the middle work — Sabari approves here in the app, never in GitHub. This page shows where everything stands right now.</p>
     <div class="hero-meta">
-      <span class="chip">● Snapshot updated 25 Dec 2026, 8:48 pm IST</span>
+      <span class="chip">● Snapshot updated 25 Dec 2026, 9:08 pm IST</span>
       <span class="chip" id="liveChip">Public repo: checking GitHub…</span>
-      <span class="chip">✓ PR #2 merged · Issue #1 closed · Stage: Complete</span>
-      <span class="chip warn">📋 Ticket #2 spec ready — see Specs tab</span>
+      <span class="chip">✓ Ticket #2 complete · PR #4 merged 16302cb · Stage: Complete</span>
+      <span class="chip" id="factoryDataChip">Factory data: checking factory-data.json…</span>
+      <span class="chip">✓ Delete button live on Task Board</span>
     </div>
   </div>
 </header>
@@ -248,14 +249,14 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
 
   <div class="kpis" aria-label="Factory summary">
     <div class="kpi"><div class="n">5</div><div class="l">Agents on the floor</div><div class="d">Coordinator, Spec, Builder, Reviewer + you</div></div>
-    <div class="kpi"><div class="n">1</div><div class="l">Spec ready to run</div><div class="d">Ticket #2 — delete-task button (Specs tab)</div></div>
-    <div class="kpi"><div class="n">0</div><div class="l">PRs awaiting approval</div><div class="d">PR #2 merged · <span class="mono">ee4902f</span></div></div>
-    <div class="kpi"><div class="n">✓</div><div class="l">First cycle complete</div><div class="d">Issue #1 closed · stage: Complete</div></div>
+    <div class="kpi"><div class="n">2</div><div class="l">Tickets complete</div><div class="d">Ticket #1 Task Board · Ticket #2 delete button</div></div>
+    <div class="kpi"><div class="n">0</div><div class="l">PRs awaiting approval</div><div class="d">PR #4 merged · <span class="mono">16302cb</span></div></div>
+    <div class="kpi"><div class="n">✓</div><div class="l">Stage: Complete</div><div class="d">Issue #3 · Ticket #2 deployed &amp; verified live</div></div>
   </div>
 
   <!-- Pipeline -->
   <section aria-labelledby="pipe-h">
-    <div class="sec-head"><h2 id="pipe-h">The loop</h2><p>Tap any stage to see who owns it and what happens there. Ticket #1 finished the full loop — every stage is done.</p></div>
+    <div class="sec-head"><h2 id="pipe-h">The loop</h2><p>Tap any stage to see who owns it and what happens there. Ticket #2 finished the full loop — every stage is done, delete button deployed.</p></div>
     <div class="card">
       <div class="pipe" id="pipe"></div>
       <div class="stage-detail">
@@ -280,10 +281,10 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
   <section aria-label="Decision needed">
     <div class="callout">
       <div>
-        <h3>✓ First cycle complete — PR #2 merged</h3>
-        <p>You approved in the app and Astro merged in the backend (merge commit <span class="mono">ee4902f</span>). Issue #1 is closed. Next up: Ticket #2, the delete-task button — its spec is ready in the Specs tab.</p>
+        <h3>✓ Ticket #2 complete — delete button live</h3>
+        <p>You approved in the app and Astro merged PR #4 in the backend (merge commit <span class="mono">16302cb</span>), Issue #3. Task Board is deployed and verified live with delete — try it: add a task, delete it.</p>
       </div>
-      <button class="btn" type="button" data-goto-tab="specs">📋 Read Ticket #2 spec</button>
+      <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="https://sabarinathvenkat.github.io/ideas2it-prototype/taskboard.html" target="_blank" rel="noopener">Open live Task Board ↗</a>
     </div>
   </section>
 
@@ -312,9 +313,9 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
         <div class="row">
           <div class="row-main">
             <h3>Ticket #2 — Add a delete-task button</h3>
-            <p>Spec ready: delete one task, delete-last empty state, add still works — tests for all three. Low risk, 1 reviewer. Runs the same loop when you say go.</p>
+            <p>Complete: delete one task, delete-last empty state, add still works — tests passed. Issue #3, PR #4 merged <span class="mono">16302cb</span> after your in-app approval, deployed to the live Task Board.</p>
           </div>
-          <span class="pill amber">Spec ready</span>
+          <span class="pill green">✓ Complete</span>
           <button class="link-btn" type="button" data-goto-tab="specs" style="background:none;border:0;color:var(--teal)">Spec →</button>
         </div>
       </div>
@@ -327,7 +328,7 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
           <div class="row-main">
             <h3>CI gate — GitHub Actions</h3>
             <p>Lint, tests and build run on every PR, with a PR evidence checklist. Fail → work returns to the builder agent, not to you.</p>
-            <div class="meta">Last run: Task Board tests passed ✓ · PR #2 merged</div>
+            <div class="meta">Last run: delete tests passed ✓ · PR #4 merged 16302cb</div>
           </div>
           <span class="pill green">Passing</span>
         </div>
@@ -342,10 +343,12 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
         </div>
         <div class="row">
           <div class="row-main">
-            <h3>Factory Task Board — merged, cycle complete</h3>
-            <p>PR #2 merged after your in-app approval (merge commit <span class="mono">ee4902f</span>), Issue #1 closed, stage Complete. Ticket #2 is the next loop.</p>
+            <h3>Factory Task Board — live with delete button</h3>
+            <p>Ticket #2 deployed: PR #4 merged <span class="mono">16302cb</span>, verified live. Add a task and delete it at the Task Board link.</p>
+            <div class="meta">sabarinathvenkat.github.io/ideas2it-prototype/taskboard.html</div>
           </div>
-          <span class="pill green">Complete</span>
+          <span class="pill green">Live</span>
+          <a class="link-btn" href="https://sabarinathvenkat.github.io/ideas2it-prototype/taskboard.html" target="_blank" rel="noopener">Visit ↗</a>
         </div>
         <div class="row">
           <div class="row-main">
@@ -392,7 +395,7 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
     <section aria-labelledby="commits-h" style="margin-bottom:0">
       <div class="sec-head"><h2 id="commits-h">Recent commits</h2></div>
       <div class="card">
-        <p style="margin:0 0 6px;font-size:.85rem;color:var(--muted)"><strong style="color:var(--ink)">Factory snapshot</strong> (private repo, as of 25 Dec 2026):</p>
+        <p style="margin:0 0 6px;font-size:.85rem;color:var(--muted)"><strong style="color:var(--ink)">Factory snapshot</strong> (private repo, as of 25 Dec 2026, 9:08 pm IST):</p>
         <div id="snapshotCommits"></div>
         <p style="margin:16px 0 6px;font-size:.85rem;color:var(--muted)"><strong style="color:var(--ink)">Live from GitHub</strong> — public <span class="mono">ideas2it-prototype</span> repo, fetched when this page opens and every 60 seconds:</p>
         <div id="liveCommits"><p style="color:var(--muted);margin:0">Checking GitHub…</p></div>
@@ -413,9 +416,9 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
     <section aria-labelledby="next-h" style="margin-bottom:0">
       <div class="sec-head"><h2 id="next-h">Next steps</h2></div>
       <div class="card steps">
-        <div class="step"><div><h3>✓ You approved PR #2 in the app</h3><p>Astro merged in the backend (ee4902f), Issue #1 closed — first full factory cycle complete, no GitHub visit needed.</p></div></div>
-        <div class="step"><div><h3>Read the Ticket #2 spec</h3><p>Delete-task button, low risk — acceptance criteria and tests are written up in the Specs tab.</p></div></div>
-        <div class="step"><div><h3>Say go for Ticket #2</h3><p>Approve in the app or WhatsApp; builder branch, gate and reviewer run, then you approve the merge the same way.</p></div></div>
+        <div class="step"><div><h3>✓ Ticket #2 complete — PR #4 merged</h3><p>You approved in the app, Astro merged in the backend (16302cb), Issue #3, stage Complete — no GitHub visit needed.</p></div></div>
+        <div class="step"><div><h3>Try the live Task Board</h3><p>Open taskboard.html, add a task, delete it — delete-last empty state included.</p></div></div>
+        <div class="step"><div><h3>Send the next request</h3><p>Message Astro on WhatsApp with the next change; spec, builder, gate, reviewer and your in-app approval run the same loop.</p></div></div>
         <div class="step"><div><h3>Optionally: automatic ticket pickup</h3><p>A scheduled check can watch for new <span class="mono">factory:ticket</span> issues each morning so the loop starts without a WhatsApp message.</p></div></div>
       </div>
     </section>
@@ -424,7 +427,7 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
       <div class="sec-head"><h2 id="start-h">Starting a new request</h2></div>
       <div class="card">
         <div class="row">
-          <div class="row-main"><h3>WhatsApp — the easy door</h3><p>Message Astro: “New request: add a delete-task button.” Ticket, agents and PR link all come back in the same chat.</p></div>
+          <div class="row-main"><h3>WhatsApp — the easy door</h3><p>Message Astro: “New request: …” with your next change. Ticket, agents and PR link all come back in the same chat.</p></div>
           <span class="pill teal">Recommended</span>
         </div>
         <div class="row">
@@ -469,11 +472,11 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
       </article>
 
       <article class="spec-card">
-        <span class="pill amber">Ready to run</span> <span class="pill grey">Ticket #2</span>
+        <span class="pill green">✓ Completed</span> <span class="pill grey">Ticket #2 · Issue #3</span>
         <h3>Add a delete button to each task</h3>
         <p><strong style="color:var(--ink)">Goal:</strong> Add a delete button to each task on the Factory Task Board, so a finished or wrong task can be removed. This is the exact “new development request after prod” case — small, low-risk, and it proves the second loop.</p>
         <h4>Acceptance criteria</h4>
-        <ul class="check-list pending">
+        <ul class="check-list">
           <li>Each task row shows a clear Delete button</li>
           <li>Tapping Delete removes only that task; other tasks stay</li>
           <li>Deleting the last task shows the empty state cleanly</li>
@@ -482,10 +485,10 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
         </ul>
         <h4>Out of scope</h4>
         <p>Editing tasks, due dates, accounts, saving to a database.</p>
-        <div class="spec-meta"><span class="pill teal">Risk: low · 1 reviewer</span><span class="pill amber">Awaiting your go-ahead</span></div>
+        <p><strong style="color:var(--ink)">Outcome:</strong> Sabari approved in the app; Astro merged PR #4 in the backend — merge commit <span class="mono">16302cb</span>. Deployed and verified live on the Task Board with delete working. Stage: <strong style="color:var(--ink)">Complete</strong>.</p>
+        <div class="spec-meta"><span class="pill teal">Risk: low · 1 reviewer</span><span class="pill green">PR #4 merged 16302cb</span><span class="pill green">Deployed &amp; verified live</span></div>
         <div class="sim-row">
-          <button class="btn" type="button" data-goto-tab="approve">Approve in app →</button>
-          <button class="btn ghost" type="button" id="copyTicket2">Copy “run Ticket #2” message</button>
+          <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="https://sabarinathvenkat.github.io/ideas2it-prototype/taskboard.html" target="_blank" rel="noopener">Open live Task Board ↗</a>
         </div>
       </article>
 
@@ -528,8 +531,8 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
     <div class="card">
       <div class="row" style="border:0;padding-top:0">
         <div class="row-main">
-          <h3>✓ PR #2 — approved and merged</h3>
-          <p>You approved in the app; Astro merged in the GitHub backend (merge commit <span class="mono">ee4902f</span>). Issue #1 closed, stage Complete. Nothing is waiting on you right now.</p>
+          <h3>✓ Ticket #2 / PR #4 — approved, merged, deployed</h3>
+          <p>You approved in the app; Astro merged in the GitHub backend (merge commit <span class="mono">16302cb</span>), Issue #3. Delete button is live on the Task Board. Nothing is waiting on you right now.</p>
         </div>
         <span class="pill green">Complete</span>
       </div>
@@ -541,14 +544,14 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
       </div>
       <div class="row">
         <div class="row-main">
-          <h3>Next approval: Ticket #2 — delete-task button</h3>
-          <p>Spec is ready in the Specs tab (low risk, 1 reviewer). When you say go, the builder branch, gate, review and merge all run the same way — approval stays in the app.</p>
+          <h3>Next approval: your next request</h3>
+          <p>Ticket #2 is complete. Send the next change to Astro; spec, builder, gate and reviewer run, then you approve the merge here in the app — same way as PR #4.</p>
         </div>
-        <span class="pill amber">Ready when you are</span>
+        <span class="pill green">✓ Nothing waiting</span>
       </div>
       <div class="sim-row">
         <button class="btn" type="button" id="copyApprove">Copy approval message for Astro</button>
-        <button class="btn ghost" type="button" data-goto-tab="specs">Read Ticket #2 spec</button>
+        <a class="btn ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="https://sabarinathvenkat.github.io/ideas2it-prototype/taskboard.html" target="_blank" rel="noopener">Open live Task Board ↗</a>
         <span class="sim-note">This static page can't merge by itself — the button copies your approval message to send Astro on WhatsApp, and Astro does the backend merge.</span>
       </div>
     </div>
@@ -556,7 +559,7 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
 </div>
 
   <footer>
-    <div><strong style="color:var(--ink)">What is live, what is a snapshot?</strong> The public <span class="mono">ideas2it-prototype</span> commits above are fetched live from GitHub's public API each time this page opens (and on the 60-second auto-refresh). Everything about the private <span class="mono">Sabari-AI-Explore</span> repo — tickets, PR #2 (merged), agents, gate, specs — is a snapshot from 25 Dec 2026, 8:48 pm IST, because a public page cannot read a private repo. Ask Astro on WhatsApp to refresh the snapshot after each factory run and this dashboard will be updated.</div>
+    <div><strong style="color:var(--ink)">What is live, what is a snapshot?</strong> The public <span class="mono">ideas2it-prototype</span> commits above are fetched live from GitHub's public API each time this page opens (and on the 60-second auto-refresh). Everything about the private <span class="mono">Sabari-AI-Explore</span> repo — tickets, PR #2 (merged), agents, gate, specs — is a snapshot from 25 Dec 2026, 9:08 pm IST, because a public page cannot read a private repo. This page also checks <span class="mono">factory-data.json</span> on this site every 60 seconds and shows its stage and updated time in the header, so tracker updates appear without republishing the page.</div>
     <div>Rule of the factory: agents open PRs, Sabari approves in the app, Astro merges in the backend. Nothing reaches production without Sabari — and Sabari never needs to open GitHub.</div>
   </footer>
 
@@ -596,7 +599,7 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
      d:"Reviewer agents check the PR, scaled by risk: low = 1 reviewer, medium = 2, high = 3 plus a security review. A preview (PR) environment lets the feature be tried safely before production.",
      sim:"Reviewer agent approved — no blocking findings."},
     {icon:"⑥", t:"Approver", s:"done", owner:"Owner: Sabari (human)",
-     d:"You are the human gate — and you approve here in the app, never in GitHub. For PR #2 you approved in the app and Astro merged in the backend (ee4902f).",
+     d:"You are the human gate — and you approve here in the app, never in GitHub. For Ticket #2 / PR #4 you approved in the app and Astro merged in the backend (16302cb).",
      sim:"Sabari approved in the app; Astro merged in the backend."},
     {icon:"⑦", t:"Deploy", s:"done", owner:"Owner: Continuous deploy",
      d:"Merge triggers deployment to production, followed by smoke tests. If production misbehaves, rollback to the previous version is one step.",
@@ -631,19 +634,19 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
   var agents = [
     {n:"Astro", role:"Coordinator agent", pill:["green","● Monitoring"], ini:"A",
      p:"Runs the loop end to end: assigns roles, watches the gate, holds the kill-switch, reports back on WhatsApp and keeps this dashboard and the books updated.",
-     last:"Last action: merged PR #2 in the backend after your in-app approval (ee4902f)."},
-    {n:"Spec Agent", role:"Ticket → specification", pill:["teal","Ready"], ini:"S",
+     last:"Last action: merged PR #4 (16302cb), deployed Task Board, verified delete live."},
+    {n:"Spec Agent", role:"Ticket → specification", pill:["green","✓ Done"], ini:"S",
      p:"Reads the ticket and context pack, writes the spec the builder will follow. Flags unclear work as “Needs human” instead of guessing.",
-     last:"Last action: Ticket #2 spec — delete-task button, ready in the Specs tab."},
-    {n:"Builder Agent", role:"Branch → code → PR", pill:["teal","Ready"], ini:"B",
+     last:"Last action: Ticket #2 spec (Issue #3) — completed, see Specs tab."},
+    {n:"Builder Agent", role:"Branch → code → PR", pill:["green","✓ Done"], ini:"B",
      p:"Builds on its own branch, adds tests, opens the pull request. This is the agent that created PR #2 — the same job GitHub's Copilot Agents tab does, coordinated by Astro.",
-     last:"Last action: Task Board app + tests (76b7375), merged via PR #2."},
-    {n:"Reviewer Agent", role:"QA + security review", pill:["teal","Ready"], ini:"R",
+     last:"Last action: delete button + tests, merged via PR #4 (16302cb)."},
+    {n:"Reviewer Agent", role:"QA + security review", pill:["green","✓ Done"], ini:"R",
      p:"Reviews PRs against the spec and evidence checklist; reviewer count scales with ticket risk, with a security pass on high-risk work.",
-     last:"Standing by for Ticket #2 — low risk, 1 reviewer."},
-    {n:"Sabari", role:"Human approver", pill:["green","✓ Approved PR #2"], ini:"S",
+     last:"Last action: reviewed Ticket #2 — gate and reviewer passed, PR #4 merged."},
+    {n:"Sabari", role:"Human approver", pill:["green","✓ Approved PR #4"], ini:"S",
      p:"The one role no agent can take: approve the spec on risky work and approve the merge — here in the app, never in GitHub. Astro merges in the backend for you.",
-     last:"Next action: say go for Ticket #2 whenever ready — spec is in the Specs tab."}
+     last:"Last action: approved Ticket #2 merge in the app. Nothing waiting now."}
   ];
   var agentsEl = $("agents");
   agents.forEach(function(a){
@@ -659,6 +662,7 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
 
   /* ---------- snapshot commits ---------- */
   var snapshot = [
+    {h:"16302cb", m:"Ticket #2 complete — PR #4 merged after Sabari approved in the app (Issue #3), Task Board deployed with delete, verified live", w:"Coordinator · backend merge + deploy"},
     {h:"ee4902f", m:"PR #2 merged after Sabari approved in the app — Issue #1 closed, stage Complete", w:"Coordinator · backend merge"},
     {h:"1fb9f4e", m:"Add agent activity dashboard (agents.html) to PR #2", w:"Builder · Sabari-AI-Explore"},
     {h:"76b7375", m:"Factory Task Board app + tests — PR #2 opened", w:"Builder · factory/first-app"},
@@ -688,7 +692,11 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
     ["25 Dec", "Agent dashboard added to PR #2 (1fb9f4e). Coordinator monitoring."],
     ["25 Dec", "Sabari approved in the app — Astro merged PR #2 in backend (ee4902f)."],
     ["25 Dec", "Issue #1 closed. Stage: Complete. First factory cycle done."],
-    ["25 Dec", "Ticket #2 spec ready (delete-task button) — see Specs tab."]
+    ["25 Dec", "Ticket #2 run started (Issue #3) — delete-task button, tracker every 2 minutes."],
+    ["25 Dec", "Builder: delete button per task + empty state; tests passed (delete one, delete last, add still works)."],
+    ["25 Dec", "Gate + reviewer passed — PR #4 ready at Approver."],
+    ["25 Dec", "Sabari approved in the app — Astro merged PR #4 in backend (16302cb)."],
+    ["25 Dec", "Deployed: taskboard.html verified live with delete. Stage: Complete."]
   ].forEach(function(e){ logLine(e[0], e[1]); });
 
   /* ---------- simulation + kill-switch ---------- */
@@ -727,7 +735,22 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
     try { return new Date(iso).toLocaleDateString("en-IN", {day:"numeric", month:"short", year:"numeric"}); }
     catch(e){ return iso; }
   }
+  function fetchFactoryData(){
+    var chip = $("factoryDataChip");
+    if (!chip) return;
+    fetch("factory-data.json?ts=" + Date.now(), {cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+      .then(function(d){
+        var stage = d.stage || d.status || "unknown";
+        var upd = d.updated_at || d.updatedAt || d.updated || "";
+        chip.textContent = "● Factory data: stage " + stage + (upd ? " · updated " + upd : "");
+      })
+      .catch(function(){
+        chip.textContent = "Factory data: stage Complete · snapshot 25 Dec 2026, 9:08 pm IST";
+      });
+  }
   function fetchLive(){
+    fetchFactoryData();
     $("liveChip").textContent = "Public repo: checking GitHub…";
     fetch("https://api.github.com/repos/SabarinathVenkat/ideas2it-prototype/commits?per_page=5", {
       headers: { "Accept": "application/vnd.github+json" }
@@ -822,7 +845,7 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
   });
   var cap = $("copyApprove");
   if (cap) cap.addEventListener("click", function(){
-    copyText("Approved in the app ✅ Astro, please run Ticket #2 (delete-task button) and merge in the GitHub backend when the gate and reviewer pass. I will approve the merge in the app/WhatsApp — I don't need to go to GitHub.",
+    copyText("Approved in the app ✅ Astro, please merge in the GitHub backend when the gate and reviewer pass. I approve in the app/WhatsApp — I don't need to go to GitHub.",
       "Approval message copied — paste it to Astro on WhatsApp");
   });
 

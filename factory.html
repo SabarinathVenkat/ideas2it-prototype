@@ -164,6 +164,29 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font
 html[data-theme="v2"] .toast{color:#0b1522}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:-8px auto 24px;padding-bottom:0}
+.tab-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 22px;font-weight:800;font-size:.95rem;box-shadow:var(--shadow)}
+.tab-btn[aria-selected="true"]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+html[data-theme="v2"] .tab-btn[aria-selected="true"]{color:#0b1522}
+.tab-panel[hidden]{display:none}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.spec-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.spec-card h3{font-family:var(--serif);font-size:1.35rem;color:var(--navy);margin:8px 0 6px}
+.spec-card p{color:var(--muted);margin:0 0 12px}
+.spec-card h4{margin:16px 0 6px;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;color:var(--teal)}
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.check-list li{padding-left:28px;position:relative;color:var(--ink)}
+.check-list li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--green-soft);color:var(--green);font-weight:800;font-size:.78rem;display:flex;align-items:center;justify-content:center}
+.check-list.pending li::before{content:"○";background:var(--amber-soft);color:var(--amber)}
+.spec-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.approve-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.approve-step{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.approve-step b{display:block;color:var(--navy);margin-bottom:4px}
+.approve-step span{color:var(--muted);font-size:.9rem}
+@media(max-width:900px){.spec-grid{grid-template-columns:1fr}.approve-flow{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.approve-flow{grid-template-columns:1fr}.tab-btn{flex:1;padding:10px 8px}}
 @media(max-width:900px){
   .pipe{grid-template-columns:repeat(4,1fr)}
   .kpis{grid-template-columns:repeat(2,1fr)}
@@ -204,27 +227,35 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
 <header class="hero">
   <div class="wrap" style="padding-bottom:0">
     <h1>The factory floor, at a glance.</h1>
-    <p class="lede">Tickets go in one end, reviewed and approved software comes out the other. Agents do the middle work — Sabari holds the merge gate. This page shows where everything stands right now.</p>
+    <p class="lede">Tickets go in one end, reviewed and approved software comes out the other. Agents do the middle work — Sabari approves here in the app, never in GitHub. This page shows where everything stands right now.</p>
     <div class="hero-meta">
-      <span class="chip">● Snapshot updated 25 Dec 2026, 8:05 pm IST</span>
+      <span class="chip">● Snapshot updated 25 Dec 2026, 8:48 pm IST</span>
       <span class="chip" id="liveChip">Public repo: checking GitHub…</span>
-      <span class="chip warn">⚑ 1 decision waiting on you — PR #2</span>
+      <span class="chip">✓ PR #2 merged · Issue #1 closed · Stage: Complete</span>
+      <span class="chip warn">📋 Ticket #2 spec ready — see Specs tab</span>
     </div>
   </div>
 </header>
 
+<nav class="tabs wrap" role="tablist" aria-label="Dashboard sections">
+  <button class="tab-btn" role="tab" data-tab="overview" aria-selected="true" type="button">Overview</button>
+  <button class="tab-btn" role="tab" data-tab="specs" aria-selected="false" type="button">📋 Specs</button>
+  <button class="tab-btn" role="tab" data-tab="approve" aria-selected="false" type="button">✓ Approve in app</button>
+</nav>
+
 <main class="wrap">
+<div class="tab-panel" id="panel-overview" role="tabpanel">
 
   <div class="kpis" aria-label="Factory summary">
     <div class="kpi"><div class="n">5</div><div class="l">Agents on the floor</div><div class="d">Coordinator, Spec, Builder, Reviewer + you</div></div>
-    <div class="kpi"><div class="n">1</div><div class="l">Open ticket</div><div class="d">Issue #1 — first factory app</div></div>
-    <div class="kpi"><div class="n">1</div><div class="l">PR awaiting approval</div><div class="d">PR #2 · <span class="mono">factory/first-app</span></div></div>
-    <div class="kpi"><div class="n">1</div><div class="l">Live deployment</div><div class="d">Ideas2IT prototype on GitHub Pages</div></div>
+    <div class="kpi"><div class="n">1</div><div class="l">Spec ready to run</div><div class="d">Ticket #2 — delete-task button (Specs tab)</div></div>
+    <div class="kpi"><div class="n">0</div><div class="l">PRs awaiting approval</div><div class="d">PR #2 merged · <span class="mono">ee4902f</span></div></div>
+    <div class="kpi"><div class="n">✓</div><div class="l">First cycle complete</div><div class="d">Issue #1 closed · stage: Complete</div></div>
   </div>
 
   <!-- Pipeline -->
   <section aria-labelledby="pipe-h">
-    <div class="sec-head"><h2 id="pipe-h">The loop</h2><p>Tap any stage to see who owns it and what happens there. Colour = where the current ticket stands.</p></div>
+    <div class="sec-head"><h2 id="pipe-h">The loop</h2><p>Tap any stage to see who owns it and what happens there. Ticket #1 finished the full loop — every stage is done.</p></div>
     <div class="card">
       <div class="pipe" id="pipe"></div>
       <div class="stage-detail">
@@ -241,7 +272,7 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
 
   <!-- Agents -->
   <section aria-labelledby="agents-h">
-    <div class="sec-head"><h2 id="agents-h">Agents</h2><p>The real agent is Astro, coordinating sub-agents per role. You see them through commits, branches, PRs and logs — GitHub is the factory screen.</p></div>
+    <div class="sec-head"><h2 id="agents-h">Agents</h2><p>The real agent is Astro, coordinating sub-agents per role. You see them here in the dashboard — specs, statuses and logs. GitHub stays in the backend.</p></div>
     <div class="grid3" id="agents"></div>
   </section>
 
@@ -249,10 +280,10 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
   <section aria-label="Decision needed">
     <div class="callout">
       <div>
-        <h3>Your move, Sabari: review &amp; merge PR #2</h3>
-        <p>Builder agent finished the Factory Task Board app plus this agent dashboard (<span class="mono">agents.html</span>) on branch <span class="mono">factory/first-app</span>. Tests passed. Nothing reaches production until you merge.</p>
+        <h3>✓ First cycle complete — PR #2 merged</h3>
+        <p>You approved in the app and Astro merged in the backend (merge commit <span class="mono">ee4902f</span>). Issue #1 is closed. Next up: Ticket #2, the delete-task button — its spec is ready in the Specs tab.</p>
       </div>
-      <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="https://github.com/SabarinathVenkat/Sabari-AI-Explore/pull/2" target="_blank" rel="noopener">Open PR #2 on GitHub ↗</a>
+      <button class="btn" type="button" data-goto-tab="specs">📋 Read Ticket #2 spec</button>
     </div>
   </section>
 
@@ -263,28 +294,28 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
       <div class="card">
         <div class="row">
           <div class="row-main">
-            <h3>Issue #1 — Build the first factory app</h3>
-            <p>Learning ticket: create an application through the full loop. Spec written, builder assigned, app delivered as PR #2.</p>
-            <div class="meta">Repo: Sabari-AI-Explore (private) · Risk: low · Status: in review</div>
+            <h3>Ticket #1 — Build the first factory app</h3>
+            <p>Learning ticket completed through the full loop: spec, builder branch, gate, review, your in-app approval, merge, deploy, evidence.</p>
+            <div class="meta">Risk: low · Issue #1 closed · Full spec in the Specs tab</div>
           </div>
-          <span class="pill amber">In review</span>
-          <a class="link-btn" href="https://github.com/SabarinathVenkat/Sabari-AI-Explore/issues/1" target="_blank" rel="noopener">Open ↗</a>
+          <span class="pill green">✓ Closed</span>
+          <button class="link-btn" type="button" data-goto-tab="specs" style="background:none;border:0;color:var(--teal)">Spec →</button>
         </div>
         <div class="row">
           <div class="row-main">
             <h3>PR #2 — Factory Task Board + agent dashboard</h3>
-            <p>Branch <span class="mono">factory/first-app</span> · commit <span class="mono">76b7375</span> (app + tests), <span class="mono">1fb9f4e</span> (dashboard). Opened by the builder agent, never committed to main.</p>
-            <div class="meta">Gate: tests passed ✓ · Waiting on: human approver</div>
+            <p>Branch <span class="mono">factory/first-app</span> · commits <span class="mono">76b7375</span> (app + tests), <span class="mono">1fb9f4e</span> (dashboard). Approved by you in the app; Astro merged in the backend.</p>
+            <div class="meta">Gate: tests passed ✓ · Merge commit <span class="mono">ee4902f</span></div>
           </div>
-          <span class="pill amber">Awaiting you</span>
-          <a class="link-btn" href="https://github.com/SabarinathVenkat/Sabari-AI-Explore/pull/2" target="_blank" rel="noopener">Open ↗</a>
+          <span class="pill green">✓ Merged</span>
         </div>
         <div class="row">
           <div class="row-main">
-            <h3>Next ticket — not created yet</h3>
-            <p>After PR #2 merges and deploys, the next development request becomes Issue #3 and runs the same loop. Sample idea: “Add a delete-task button to the Task Board.”</p>
+            <h3>Ticket #2 — Add a delete-task button</h3>
+            <p>Spec ready: delete one task, delete-last empty state, add still works — tests for all three. Low risk, 1 reviewer. Runs the same loop when you say go.</p>
           </div>
-          <span class="pill grey">Queued idea</span>
+          <span class="pill amber">Spec ready</span>
+          <button class="link-btn" type="button" data-goto-tab="specs" style="background:none;border:0;color:var(--teal)">Spec →</button>
         </div>
       </div>
     </section>
@@ -296,7 +327,7 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
           <div class="row-main">
             <h3>CI gate — GitHub Actions</h3>
             <p>Lint, tests and build run on every PR, with a PR evidence checklist. Fail → work returns to the builder agent, not to you.</p>
-            <div class="meta">Last run: Task Board tests passed ✓</div>
+            <div class="meta">Last run: Task Board tests passed ✓ · PR #2 merged</div>
           </div>
           <span class="pill green">Passing</span>
         </div>
@@ -311,10 +342,10 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
         </div>
         <div class="row">
           <div class="row-main">
-            <h3>Factory Task Board — not in production yet</h3>
-            <p>Built and tested on its branch. It goes live only after you merge PR #2 — that merge is the deploy trigger, followed by smoke tests.</p>
+            <h3>Factory Task Board — merged, cycle complete</h3>
+            <p>PR #2 merged after your in-app approval (merge commit <span class="mono">ee4902f</span>), Issue #1 closed, stage Complete. Ticket #2 is the next loop.</p>
           </div>
-          <span class="pill amber">Pre-prod</span>
+          <span class="pill green">Complete</span>
         </div>
         <div class="row">
           <div class="row-main">
@@ -331,7 +362,7 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
 
   <!-- Repos -->
   <section aria-labelledby="repos-h">
-    <div class="sec-head"><h2 id="repos-h">Repositories</h2><p>Private work stays private; only the team prototype is public.</p></div>
+    <div class="sec-head"><h2 id="repos-h">Repositories</h2><p>Private work stays private; only the team prototype is public. You read specs and approve here — repos are backend.</p></div>
     <div class="grid2">
       <div class="card">
         <div class="row" style="border:0;padding:0">
@@ -340,7 +371,7 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
             <p>The factory repo: ticket template, agent prompts, CI gate, context pack, spec template, roadmap, books — and the Task Board work on <span class="mono">factory/first-app</span>.</p>
             <div class="meta">Factory setup commit <span class="mono">08ea1e1</span></div>
           </div>
-          <a class="link-btn" href="https://github.com/SabarinathVenkat/Sabari-AI-Explore" target="_blank" rel="noopener">GitHub ↗</a>
+          <span class="pill grey">Backend only</span>
         </div>
       </div>
       <div class="card">
@@ -350,7 +381,7 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
             <p>Only the 5-version Ideas2IT UI prototype, published free via GitHub Pages for your team. Books and factory internals are not in here.</p>
             <div class="meta">Published commit <span class="mono">ce64bdf</span> · <span id="repoLiveMeta">live details loading…</span></div>
           </div>
-          <a class="link-btn" href="https://github.com/SabarinathVenkat/ideas2it-prototype" target="_blank" rel="noopener">GitHub ↗</a>
+          <span class="pill grey">Backend only</span>
         </div>
       </div>
     </div>
@@ -382,9 +413,9 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
     <section aria-labelledby="next-h" style="margin-bottom:0">
       <div class="sec-head"><h2 id="next-h">Next steps</h2></div>
       <div class="card steps">
-        <div class="step"><div><h3>You review &amp; merge PR #2</h3><p>Check the Task Board files and test evidence on GitHub. Merging completes your first full factory cycle.</p></div></div>
-        <div class="step"><div><h3>Deploy + smoke test</h3><p>Merge triggers deployment; agents run smoke tests on production and attach a screenshot/video as evidence. Problems → rollback.</p></div></div>
-        <div class="step"><div><h3>Send the next development request</h3><p>One clear ticket — goal, acceptance criteria, risk. Agents spec, build, gate and review; you approve the merge again.</p></div></div>
+        <div class="step"><div><h3>✓ You approved PR #2 in the app</h3><p>Astro merged in the backend (ee4902f), Issue #1 closed — first full factory cycle complete, no GitHub visit needed.</p></div></div>
+        <div class="step"><div><h3>Read the Ticket #2 spec</h3><p>Delete-task button, low risk — acceptance criteria and tests are written up in the Specs tab.</p></div></div>
+        <div class="step"><div><h3>Say go for Ticket #2</h3><p>Approve in the app or WhatsApp; builder branch, gate and reviewer run, then you approve the merge the same way.</p></div></div>
         <div class="step"><div><h3>Optionally: automatic ticket pickup</h3><p>A scheduled check can watch for new <span class="mono">factory:ticket</span> issues each morning so the loop starts without a WhatsApp message.</p></div></div>
       </div>
     </section>
@@ -397,8 +428,8 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
           <span class="pill teal">Recommended</span>
         </div>
         <div class="row">
-          <div class="row-main"><h3>GitHub Issue — the team door</h3><p>You or a teammate creates the ticket in GitHub, then tell Astro “run ticket #3”. The issue stays the permanent record.</p></div>
-          <a class="link-btn" href="https://github.com/SabarinathVenkat/Sabari-AI-Explore/issues" target="_blank" rel="noopener">Issues ↗</a>
+          <div class="row-main"><h3>Team request — through Astro</h3><p>A teammate sends the request to Astro; the ticket and spec appear here in the dashboard. GitHub records stay in the backend.</p></div>
+          <button class="link-btn" type="button" data-goto-tab="specs" style="background:none;border:0;color:var(--teal)">Specs →</button>
         </div>
         <div class="row">
           <div class="row-main"><h3>Muse app — same Astro</h3><p>Identical to WhatsApp, just a different door. Astro enters the picture wherever the ticket starts; you never manage branches.</p></div>
@@ -413,9 +444,120 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
 
   <div style="height:34px"></div>
 
+
+</div><!-- /overview -->
+
+<div class="tab-panel" id="panel-specs" role="tabpanel" hidden>
+  <section aria-labelledby="specs-h">
+    <div class="sec-head"><h2 id="specs-h">Specs</h2><p>Every spec lives here in the dashboard — you never need to open GitHub to read one.</p></div>
+    <div class="spec-grid">
+      <article class="spec-card">
+        <span class="pill green">✓ Completed</span> <span class="pill grey">Ticket #1</span>
+        <h3>Build the first factory app — Factory Task Board</h3>
+        <p><strong style="color:var(--ink)">Goal:</strong> Learn the software factory by building a real application of Astro's choice through the full loop: ticket → spec → builder branch → gate/tests → reviewer → Sabari approves in the app → merge → deploy → evidence.</p>
+        <h4>Delivered scope</h4>
+        <ul class="check-list">
+          <li>Factory Task Board app — add and list tasks</li>
+          <li>Agent activity dashboard (<span class="mono">agents.html</span>)</li>
+          <li>Test file included; tests passed at the gate</li>
+          <li>Built on branch <span class="mono">factory/first-app</span> — never committed directly to main</li>
+          <li>Delivered as PR #2 (commits <span class="mono">76b7375</span>, <span class="mono">1fb9f4e</span>)</li>
+        </ul>
+        <h4>Outcome</h4>
+        <p>Sabari approved in the app; Astro merged in the GitHub backend — merge commit <span class="mono">ee4902f</span>. Issue #1 is closed and the loop stage is <strong style="color:var(--ink)">Complete</strong>. First full factory cycle done.</p>
+        <div class="spec-meta"><span class="pill teal">Risk: low</span><span class="pill green">PR #2 merged</span><span class="pill green">Issue #1 closed</span></div>
+      </article>
+
+      <article class="spec-card">
+        <span class="pill amber">Ready to run</span> <span class="pill grey">Ticket #2</span>
+        <h3>Add a delete button to each task</h3>
+        <p><strong style="color:var(--ink)">Goal:</strong> Add a delete button to each task on the Factory Task Board, so a finished or wrong task can be removed. This is the exact “new development request after prod” case — small, low-risk, and it proves the second loop.</p>
+        <h4>Acceptance criteria</h4>
+        <ul class="check-list pending">
+          <li>Each task row shows a clear Delete button</li>
+          <li>Tapping Delete removes only that task; other tasks stay</li>
+          <li>Deleting the last task shows the empty state cleanly</li>
+          <li>Existing add-task behaviour still works</li>
+          <li>Tests cover: delete one task, delete last task, add still works</li>
+        </ul>
+        <h4>Out of scope</h4>
+        <p>Editing tasks, due dates, accounts, saving to a database.</p>
+        <div class="spec-meta"><span class="pill teal">Risk: low · 1 reviewer</span><span class="pill amber">Awaiting your go-ahead</span></div>
+        <div class="sim-row">
+          <button class="btn" type="button" data-goto-tab="approve">Approve in app →</button>
+          <button class="btn ghost" type="button" id="copyTicket2">Copy “run Ticket #2” message</button>
+        </div>
+      </article>
+
+      <article class="spec-card">
+        <span class="pill teal">Template</span>
+        <h3>Spec template — every ticket</h3>
+        <p>The spec agent writes each spec in this shape before any code is built. Vague tickets stop as “Needs human” — agents never guess the requirement.</p>
+        <ul class="check-list">
+          <li><strong>Goal</strong> — what changes, in one clear sentence</li>
+          <li><strong>Why</strong> — the reason this ticket exists now</li>
+          <li><strong>Acceptance criteria</strong> — testable checks, including edge cases like the empty state</li>
+          <li><strong>Risk</strong> — low / medium / high (sets reviewer count; high risk needs your spec approval first)</li>
+          <li><strong>Out of scope</strong> — what this ticket deliberately does not do</li>
+          <li><strong>Approver rule</strong> — Sabari approves in the app; GitHub is backend only</li>
+        </ul>
+        <div class="sim-row"><button class="btn ghost" type="button" id="copySpecTemplate">Copy spec template</button></div>
+      </article>
+
+      <article class="spec-card">
+        <span class="pill teal">Context pack</span>
+        <h3>Context pack — what agents read first</h3>
+        <p>Before writing a spec or code, agents read the repo context pack so every ticket follows the same factory rules.</p>
+        <ul class="check-list">
+          <li>Factory roles: coordinator (kill-switch), spec, builder, reviewer, human approver</li>
+          <li>Builder works on its own branch and opens a PR — no direct commits to main</li>
+          <li>Gate: lint, tests and build must pass; a red gate returns work to the builder</li>
+          <li>Reviewers scale with risk: low 1, medium 2, high 3 + security</li>
+          <li>Approval and merge happen through Sabari in the app; Astro merges in the backend</li>
+          <li>Loop closes with evidence: screenshot/video, ticket closed, docs updated in git</li>
+        </ul>
+        <div class="spec-meta"><span class="pill grey">Templates live in the private factory repo (backend)</span></div>
+      </article>
+    </div>
+  </section>
+</div>
+
+<div class="tab-panel" id="panel-approve" role="tabpanel" hidden>
+  <section aria-labelledby="approve-h">
+    <div class="sec-head"><h2 id="approve-h">Approve in app</h2><p>Your approval screen is this dashboard and WhatsApp. GitHub is only the backend — you never go there to merge.</p></div>
+    <div class="card">
+      <div class="row" style="border:0;padding-top:0">
+        <div class="row-main">
+          <h3>✓ PR #2 — approved and merged</h3>
+          <p>You approved in the app; Astro merged in the GitHub backend (merge commit <span class="mono">ee4902f</span>). Issue #1 closed, stage Complete. Nothing is waiting on you right now.</p>
+        </div>
+        <span class="pill green">Complete</span>
+      </div>
+      <div class="approve-flow">
+        <div class="approve-step"><b>1 · Read the spec here</b><span>Open the Specs tab — goal, acceptance criteria, risk and out-of-scope, in plain language.</span></div>
+        <div class="approve-step"><b>2 · Approve in app / WhatsApp</b><span>Say “approve” here or on WhatsApp. That tap/message is the human gate.</span></div>
+        <div class="approve-step"><b>3 · Astro merges in backend</b><span>Astro performs the GitHub merge for you. You never open GitHub, branches or PR pages.</span></div>
+        <div class="approve-step"><b>4 · Dashboard moves on</b><span>Stage moves to Deploy, then Complete, with evidence shown here.</span></div>
+      </div>
+      <div class="row">
+        <div class="row-main">
+          <h3>Next approval: Ticket #2 — delete-task button</h3>
+          <p>Spec is ready in the Specs tab (low risk, 1 reviewer). When you say go, the builder branch, gate, review and merge all run the same way — approval stays in the app.</p>
+        </div>
+        <span class="pill amber">Ready when you are</span>
+      </div>
+      <div class="sim-row">
+        <button class="btn" type="button" id="copyApprove">Copy approval message for Astro</button>
+        <button class="btn ghost" type="button" data-goto-tab="specs">Read Ticket #2 spec</button>
+        <span class="sim-note">This static page can't merge by itself — the button copies your approval message to send Astro on WhatsApp, and Astro does the backend merge.</span>
+      </div>
+    </div>
+  </section>
+</div>
+
   <footer>
-    <div><strong style="color:var(--ink)">What is live, what is a snapshot?</strong> The public <span class="mono">ideas2it-prototype</span> commits above are fetched live from GitHub's public API each time this page opens (and on the 60-second auto-refresh). Everything about the private <span class="mono">Sabari-AI-Explore</span> repo — tickets, PR #2, agents, gate — is a snapshot from 25 Dec 2026, 8:05 pm IST, because a public page cannot read a private repo. Ask Astro on WhatsApp to refresh the snapshot after each factory run and this dashboard will be updated.</div>
-    <div>Rule of the factory: agents open PRs, humans approve merges. Nothing reaches production without Sabari.</div>
+    <div><strong style="color:var(--ink)">What is live, what is a snapshot?</strong> The public <span class="mono">ideas2it-prototype</span> commits above are fetched live from GitHub's public API each time this page opens (and on the 60-second auto-refresh). Everything about the private <span class="mono">Sabari-AI-Explore</span> repo — tickets, PR #2 (merged), agents, gate, specs — is a snapshot from 25 Dec 2026, 8:48 pm IST, because a public page cannot read a private repo. Ask Astro on WhatsApp to refresh the snapshot after each factory run and this dashboard will be updated.</div>
+    <div>Rule of the factory: agents open PRs, Sabari approves in the app, Astro merges in the backend. Nothing reaches production without Sabari — and Sabari never needs to open GitHub.</div>
   </footer>
 
 </main>
@@ -450,16 +592,16 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
     {icon:"④", t:"Gate / CI", s:"done", owner:"Owner: GitHub Actions",
      d:"Lint, tests and build run automatically on the PR, alongside an evidence checklist. A red gate sends work back to the builder — it never reaches you broken.",
      sim:"Gate green — lint, tests and build all passed."},
-    {icon:"⑤", t:"Reviewers", s:"idle", owner:"Owner: Reviewer agents",
+    {icon:"⑤", t:"Reviewers", s:"done", owner:"Owner: Reviewer agents",
      d:"Reviewer agents check the PR, scaled by risk: low = 1 reviewer, medium = 2, high = 3 plus a security review. A preview (PR) environment lets the feature be tried safely before production.",
      sim:"Reviewer agent approved — no blocking findings."},
-    {icon:"⑥", t:"Approver", s:"waiting", owner:"Owner: Sabari (human)",
-     d:"You are the human gate. Read the PR summary and evidence, then merge or send it back. This is where the current ticket sits: PR #2 is waiting for your merge.",
-     sim:"Human approver merged the PR. (In real life, this click is yours.)"},
-    {icon:"⑦", t:"Deploy", s:"idle", owner:"Owner: Continuous deploy",
+    {icon:"⑥", t:"Approver", s:"done", owner:"Owner: Sabari (human)",
+     d:"You are the human gate — and you approve here in the app, never in GitHub. For PR #2 you approved in the app and Astro merged in the backend (ee4902f).",
+     sim:"Sabari approved in the app; Astro merged in the backend."},
+    {icon:"⑦", t:"Deploy", s:"done", owner:"Owner: Continuous deploy",
      d:"Merge triggers deployment to production, followed by smoke tests. If production misbehaves, rollback to the previous version is one step.",
      sim:"Deployed to production; smoke tests passed."},
-    {icon:"⑧", t:"Evidence", s:"idle", owner:"Owner: Coordinator",
+    {icon:"⑧", t:"Evidence", s:"done", owner:"Owner: Coordinator",
      d:"The loop closes with proof: a product video or screenshot of the shipped feature, the ticket closed, and docs/books updated in git. Then the factory is ready for the next ticket.",
      sim:"Evidence captured, ticket closed, docs updated in git."}
   ];
@@ -468,7 +610,7 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
     var b = document.createElement("button");
     b.type = "button";
     b.className = "stage " + st.s;
-    b.setAttribute("aria-pressed", i===5 ? "true" : "false");
+    b.setAttribute("aria-pressed", i===7 ? "true" : "false");
     b.innerHTML = '<div class="ic" aria-hidden="true">'+st.icon+'</div><div class="t">'+st.t+'</div><div class="s">'+
       (st.s==="done" ? "✓ Done" : st.s==="waiting" ? "⚑ Waiting" : "○ Ready") + '</div>';
     b.addEventListener("click", function(){ selectStage(i); });
@@ -483,25 +625,25 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
       el.setAttribute("aria-pressed", j===i ? "true" : "false");
     });
   }
-  selectStage(5);
+  selectStage(7);
 
   /* ---------- agents ---------- */
   var agents = [
     {n:"Astro", role:"Coordinator agent", pill:["green","● Monitoring"], ini:"A",
      p:"Runs the loop end to end: assigns roles, watches the gate, holds the kill-switch, reports back on WhatsApp and keeps this dashboard and the books updated.",
-     last:"Last action: added agent dashboard to PR #2 (1fb9f4e)."},
+     last:"Last action: merged PR #2 in the backend after your in-app approval (ee4902f)."},
     {n:"Spec Agent", role:"Ticket → specification", pill:["teal","Ready"], ini:"S",
      p:"Reads the ticket and context pack, writes the spec the builder will follow. Flags unclear work as “Needs human” instead of guessing.",
-     last:"Last action: spec for Issue #1, the first factory app."},
-    {n:"Builder Agent", role:"Branch → code → PR", pill:["amber","Awaiting merge"], ini:"B",
+     last:"Last action: Ticket #2 spec — delete-task button, ready in the Specs tab."},
+    {n:"Builder Agent", role:"Branch → code → PR", pill:["teal","Ready"], ini:"B",
      p:"Builds on its own branch, adds tests, opens the pull request. This is the agent that created PR #2 — the same job GitHub's Copilot Agents tab does, coordinated by Astro.",
-     last:"Last action: Task Board app + tests, commit 76b7375."},
+     last:"Last action: Task Board app + tests (76b7375), merged via PR #2."},
     {n:"Reviewer Agent", role:"QA + security review", pill:["teal","Ready"], ini:"R",
      p:"Reviews PRs against the spec and evidence checklist; reviewer count scales with ticket risk, with a security pass on high-risk work.",
-     last:"Standing by for the next PR after #2 merges."},
-    {n:"Sabari", role:"Human approver", pill:["amber","⚑ Action needed"], ini:"S",
-     p:"The one role no agent can take: approve the spec on risky work and merge the PR. Your merge is the deploy trigger — and the factory's safety guarantee.",
-     last:"Next action: review & merge PR #2."}
+     last:"Standing by for Ticket #2 — low risk, 1 reviewer."},
+    {n:"Sabari", role:"Human approver", pill:["green","✓ Approved PR #2"], ini:"S",
+     p:"The one role no agent can take: approve the spec on risky work and approve the merge — here in the app, never in GitHub. Astro merges in the backend for you.",
+     last:"Next action: say go for Ticket #2 whenever ready — spec is in the Specs tab."}
   ];
   var agentsEl = $("agents");
   agents.forEach(function(a){
@@ -517,6 +659,7 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
 
   /* ---------- snapshot commits ---------- */
   var snapshot = [
+    {h:"ee4902f", m:"PR #2 merged after Sabari approved in the app — Issue #1 closed, stage Complete", w:"Coordinator · backend merge"},
     {h:"1fb9f4e", m:"Add agent activity dashboard (agents.html) to PR #2", w:"Builder · Sabari-AI-Explore"},
     {h:"76b7375", m:"Factory Task Board app + tests — PR #2 opened", w:"Builder · factory/first-app"},
     {h:"08ea1e1", m:"Real factory setup: tracker, agent prompts, CI gate, context pack, roadmap", w:"Coordinator · Sabari-AI-Explore"},
@@ -542,7 +685,10 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
     ["25 Dec", "Issue #1 created — first learning ticket for the factory."],
     ["25 Dec", "Builder agent: branch factory/first-app, Task Board built, tests passed (76b7375)."],
     ["25 Dec", "PR #2 opened by builder agent — awaiting human approver."],
-    ["25 Dec", "Agent dashboard added to PR #2 (1fb9f4e). Coordinator monitoring."]
+    ["25 Dec", "Agent dashboard added to PR #2 (1fb9f4e). Coordinator monitoring."],
+    ["25 Dec", "Sabari approved in the app — Astro merged PR #2 in backend (ee4902f)."],
+    ["25 Dec", "Issue #1 closed. Stage: Complete. First factory cycle done."],
+    ["25 Dec", "Ticket #2 spec ready (delete-task button) — see Specs tab."]
   ].forEach(function(e){ logLine(e[0], e[1]); });
 
   /* ---------- simulation + kill-switch ---------- */
@@ -647,6 +793,37 @@ html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
   $("copyTeamLink").addEventListener("click", function(){
     copyText("Hi team, please explore our Ideas2IT UI redesign prototype: https://sabarinathvenkat.github.io/ideas2it-prototype/ — try all 5 versions using the V1–V5 selector, and share which you like best.",
       "Team message + prototype link copied");
+  });
+
+  /* ---------- tabs: Overview / Specs / Approve ---------- */
+  var tabBtns = document.querySelectorAll("[data-tab]");
+  function showTab(name){
+    tabBtns.forEach(function(b){ b.setAttribute("aria-selected", b.getAttribute("data-tab")===name ? "true" : "false"); });
+    ["overview","specs","approve"].forEach(function(n){
+      $("panel-"+n).hidden = (n !== name);
+    });
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  tabBtns.forEach(function(b){
+    b.addEventListener("click", function(){ showTab(b.getAttribute("data-tab")); });
+  });
+  document.querySelectorAll("[data-goto-tab]").forEach(function(b){
+    b.addEventListener("click", function(){ showTab(b.getAttribute("data-goto-tab")); });
+  });
+  var ct2 = $("copyTicket2");
+  if (ct2) ct2.addEventListener("click", function(){
+    copyText("Astro, run Ticket #2: add a delete button to each task on the Factory Task Board. Spec is in the dashboard Specs tab. I will approve in the app — GitHub backend only.",
+      "Message copied — paste it to Astro on WhatsApp");
+  });
+  var cst = $("copySpecTemplate");
+  if (cst) cst.addEventListener("click", function(){
+    copyText("Factory spec\nGoal: \nWhy: \nAcceptance criteria: \nRisk (low/medium/high): \nOut of scope: \nApprover rule: Sabari approves in the app; GitHub is backend only.",
+      "Spec template copied");
+  });
+  var cap = $("copyApprove");
+  if (cap) cap.addEventListener("click", function(){
+    copyText("Approved in the app ✅ Astro, please run Ticket #2 (delete-task button) and merge in the GitHub backend when the gate and reviewer pass. I will approve the merge in the app/WhatsApp — I don't need to go to GitHub.",
+      "Approval message copied — paste it to Astro on WhatsApp");
   });
 
   /* ---------- toast ---------- */

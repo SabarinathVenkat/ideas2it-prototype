@@ -1,5 +1,23 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Factory Task Board</title><style>body{font-family:Georgia,serif;background:#f7f5f0;color:#12233a;margin:0;padding:40px}h1{font-weight:500}.card{background:#fff;border:1px solid #e5e0d5;border-radius:16px;padding:20px;max-width:640px;box-shadow:0 10px 30px rgba(18,35,58,.08)}button{background:#0f766e;color:#fff;border:0;padding:10px 16px;border-radius:999px}input{padding:10px;border:1px solid #ccc;border-radius:8px;width:70%}li{margin:8px 0;font-family:system-ui}</style></head>
+<title>Factory Task Board</title><style>body{font-family:Georgia,serif;background:#f7f5f0;color:#12233a;margin:0;padding:40px}h1{font-weight:500}.card{background:#fff;border:1px solid #e5e0d5;border-radius:16px;padding:20px;max-width:640px;box-shadow:0 10px 30px rgba(18,35,58,.08)}button{background:#0f766e;color:#fff;border:0;padding:10px 16px;border-radius:999px;cursor:pointer}button.delete{background:#b91c1c;padding:6px 12px;margin-left:12px;font-size:13px}input{padding:10px;border:1px solid #ccc;border-radius:8px;width:70%}li{margin:8px 0;font-family:system-ui}.empty{color:#6b7280;font-family:system-ui;font-style:italic}</style></head>
 <body><h1>Factory Task Board</h1><p>First application built through the software factory loop.</p>
-<div class="card"><input id="t" placeholder="New task"><button onclick="add()">Add</button><ul id="list"></ul></div>
-<script>function add(){let v=document.getElementById('t').value.trim();if(!v)return;let li=document.createElement('li');li.textContent=v;document.getElementById('list').appendChild(li);document.getElementById('t').value=''}</script></body></html>
+<div class="card"><input id="t" placeholder="New task"><button onclick="add()">Add</button><ul id="list"></ul><p id="empty" class="empty">No tasks yet. Add your first task above.</p></div>
+<script>
+var tasks=[];
+function render(){
+  var list=document.getElementById('list');list.innerHTML='';
+  tasks.forEach(function(task,i){
+    var li=document.createElement('li');
+    var span=document.createElement('span');span.textContent=task;li.appendChild(span);
+    var btn=document.createElement('button');btn.textContent='Delete';btn.className='delete';
+    btn.setAttribute('aria-label','Delete task: '+task);
+    btn.onclick=function(){deleteTask(i)};
+    li.appendChild(btn);list.appendChild(li);
+  });
+  document.getElementById('empty').style.display=tasks.length?'none':'block';
+}
+function addTask(v){v=(v||'').trim();if(!v)return false;tasks.push(v);render();return true}
+function deleteTask(i){if(i<0||i>=tasks.length)return false;tasks.splice(i,1);render();return true}
+function add(){var input=document.getElementById('t');if(addTask(input.value))input.value=''}
+render();
+</script></body></html>

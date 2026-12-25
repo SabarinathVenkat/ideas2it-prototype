@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en" data-theme="v1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Software Factory Live Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f4f6f8;--surface:#ffffff;--surface2:#eef2f5;--ink:#16283c;--muted:#5d6f82;
+  --navy:#122a44;--navy2:#1b3d5f;--teal:#0f766e;--teal-soft:#e0f2ef;--amber:#b45309;--amber-soft:#fdf0dc;
+  --red:#b42318;--red-soft:#fdeceb;--green:#067647;--green-soft:#e3f4ea;
+  --line:#dce3ea;--radius:16px;--shadow:0 1px 2px rgba(18,42,68,.05),0 10px 30px rgba(18,42,68,.06);
+  --serif:"Newsreader",Georgia,serif;--sans:"Public Sans",system-ui,-apple-system,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+  --hero-bg:linear-gradient(135deg,#10263f 0%,#173a5c 62%,#14534f 130%);--hero-ink:#f4f8fb;--hero-muted:#b9cbdd;
+}
+html[data-theme="v2"]{
+  --bg:#0b1522;--surface:#122033;--surface2:#182a42;--ink:#e8eff6;--muted:#9db1c6;
+  --navy:#dbe7f3;--navy2:#c3d5e8;--teal:#2dd4bf;--teal-soft:#123b3a;--amber:#f5b14c;--amber-soft:#3d2c12;
+  --red:#ff8a7a;--red-soft:#40201c;--green:#4ade80;--green-soft:#123524;
+  --line:#243a55;--shadow:0 10px 30px rgba(0,0,0,.35);
+  --hero-bg:linear-gradient(135deg,#08111d,#10263f 60%,#0c3733 130%);--hero-ink:#f4f8fb;--hero-muted:#a9bfd4;
+}
+html[data-theme="v3"]{
+  --bg:#ffffff;--surface:#ffffff;--surface2:#f2f2f2;--ink:#111111;--muted:#5a5a5a;
+  --navy:#111111;--navy2:#222222;--teal:#c8102e;--teal-soft:#fdeef0;--amber:#111111;--amber-soft:#eeeeee;
+  --line:#111111;--radius:2px;--shadow:none;--serif:"Public Sans",system-ui,sans-serif;
+  --hero-bg:#111111;--hero-ink:#ffffff;--hero-muted:#c9c9c9;
+}
+html[data-theme="v4"]{
+  --bg:#f7f2ea;--surface:#fffdf8;--surface2:#f1e8da;--ink:#3a2c1e;--muted:#7c6a56;
+  --navy:#4a3421;--navy2:#5f4429;--teal:#9a6a1f;--teal-soft:#f5ead2;--amber:#a34d12;--amber-soft:#fae8d5;
+  --line:#e4d7c3;--radius:20px;--shadow:0 12px 32px rgba(90,62,30,.10);
+  --hero-bg:linear-gradient(135deg,#3d2a18,#5f4429 62%,#7a5a24 130%);--hero-ink:#fdf6e9;--hero-muted:#e2cfb2;
+}
+html[data-theme="v5"]{
+  --bg:#eef4f7;--surface:#ffffff;--surface2:#e6f0f4;--ink:#0e2433;--muted:#52707f;
+  --navy:#083344;--navy2:#0e4a63;--teal:#0891b2;--teal-soft:#dff4fa;--amber:#d97706;--amber-soft:#fdf0dc;
+  --line:#cfe0e8;--radius:22px;--shadow:0 14px 36px rgba(8,80,110,.12);--serif:"Public Sans",system-ui,sans-serif;
+  --hero-bg:linear-gradient(120deg,#062a3d,#0a4a63 55%,#0e7c86 130%);--hero-ink:#f0fbff;--hero-muted:#aed6e2;
+}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));transition:background .25s,color .25s}
+a{color:var(--teal)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px}
+button{font-family:inherit;cursor:pointer;min-height:40px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+/* toolbar */
+.toolbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toolbar-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.themes{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.themes span{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.theme-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:.86rem;font-weight:600}
+.theme-btn[aria-pressed="true"]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+html[data-theme="v2"] .theme-btn[aria-pressed="true"]{color:#0b1522}
+.refresh-box{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted);flex-wrap:wrap}
+.refresh-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 16px;font-weight:700;font-size:.86rem}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);display:inline-block;flex:none}
+.dot.pulse{animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(6,118,71,.35)}70%{box-shadow:0 0 0 8px rgba(6,118,71,0)}100%{box-shadow:0 0 0 0 rgba(6,118,71,0)}}
+@media (prefers-reduced-motion:reduce){.dot.pulse{animation:none}*{transition:none!important}}
+
+/* hero */
+.hero{background:var(--hero-bg);color:var(--hero-ink);border-radius:0 0 28px 28px;padding:44px 0 40px;margin-bottom:28px}
+html[data-theme="v3"] .hero{border-radius:0}
+.hero h1{font-family:var(--serif);font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.08;margin:0 0 12px;font-weight:600;letter-spacing:-.01em}
+.hero p.lede{color:var(--hero-muted);font-size:1.05rem;max-width:44rem;margin:0 0 22px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 13px;font-size:.82rem;font-weight:600;color:var(--hero-ink)}
+.chip.warn{border-color:rgba(245,177,76,.7);color:#ffd9a0}
+
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.kpi .n{font-family:var(--serif);font-size:2.1rem;line-height:1;color:var(--navy);font-weight:700}
+.kpi .l{font-weight:700;margin-top:6px;font-size:.95rem}
+.kpi .d{color:var(--muted);font-size:.85rem;margin-top:2px}
+
+section{margin-bottom:34px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:14px}
+.sec-head h2{font-family:var(--serif);font-size:1.65rem;margin:0;color:var(--navy);font-weight:600}
+.sec-head p{margin:0;color:var(--muted);font-size:.92rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.stage{border:1px solid var(--line);background:var(--surface2);border-radius:14px;padding:14px 10px;text-align:center;color:var(--ink);position:relative;width:100%}
+.stage .ic{font-size:1.25rem;line-height:1}
+.stage .t{font-weight:700;font-size:.86rem;margin-top:7px;line-height:1.25}
+.stage .s{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-top:5px}
+.stage.done{border-color:var(--teal);background:var(--teal-soft)}
+.stage.done .s{color:var(--teal)}
+.stage.waiting{border-color:var(--amber);background:var(--amber-soft)}
+.stage.waiting .s{color:var(--amber)}
+.stage.idle .s{color:var(--muted)}
+.stage[aria-pressed="true"]{outline:3px solid var(--navy);outline-offset:1px}
+.stage.running{outline:3px solid var(--teal);outline-offset:1px}
+.stage-detail{margin-top:14px;border-top:1px solid var(--line);padding-top:16px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+.stage-detail h3{margin:0 0 4px;font-family:var(--serif);font-size:1.25rem;color:var(--navy)}
+.stage-detail p{margin:0;color:var(--muted);max-width:46rem}
+.sim-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.btn{border-radius:999px;padding:9px 20px;font-weight:700;font-size:.9rem;border:1px solid var(--navy);background:var(--navy);color:var(--bg)}
+html[data-theme="v2"] .btn{color:#0b1522}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.danger{background:transparent;color:var(--red);border-color:var(--red)}
+.sim-note{font-size:.85rem;color:var(--muted)}
+
+/* agents */
+.agent{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:8px}
+.agent-top{display:flex;align-items:center;gap:12px}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--navy);color:var(--bg);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:1.15rem;flex:none}
+html[data-theme="v2"] .avatar{color:#0b1522}
+.agent h3{margin:0;font-size:1.02rem}
+.agent .role{color:var(--muted);font-size:.85rem}
+.agent p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+.agent .last{font-size:.85rem;border-top:1px solid var(--line);padding-top:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-size:.76rem;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.pill.green{background:var(--green-soft);color:var(--green)}
+.pill.amber{background:var(--amber-soft);color:var(--amber)}
+.pill.teal{background:var(--teal-soft);color:var(--teal)}
+.pill.grey{background:var(--surface2);color:var(--muted)}
+.pill.red{background:var(--red-soft);color:var(--red)}
+
+/* rows / lists */
+.row{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0;padding-bottom:2px}
+.row:first-child{padding-top:2px}
+.row-main{flex:1;min-width:0}
+.row h3{margin:0 0 3px;font-size:1rem}
+.row p{margin:0;color:var(--muted);font-size:.9rem}
+.mono{font-family:var(--mono);font-size:.85em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.link-btn{display:inline-flex;align-items:center;min-height:40px;font-weight:700;font-size:.9rem;text-decoration:none;padding:6px 4px}
+.meta{font-size:.8rem;color:var(--muted);margin-top:5px}
+
+/* log */
+.log{font-family:var(--mono);font-size:.86rem;background:var(--navy);color:#d7e5f2;border-radius:14px;padding:18px;max-height:300px;overflow:auto}
+html[data-theme="v2"] .log{background:#08111d}
+html[data-theme="v4"] .log{background:#33241a;color:#f0e2cc}
+.log div{padding:3px 0;overflow-wrap:anywhere}
+.log .lt{color:#7fb5ad;margin-right:8px}
+html[data-theme="v4"] .log .lt{color:#d9a95c}
+
+/* steps */
+.steps{counter-reset:step;display:grid;gap:0}
+.step{display:flex;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step::before{counter-increment:step;content:counter(step);flex:none;width:34px;height:34px;border-radius:50%;background:var(--teal-soft);color:var(--teal);font-weight:800;display:flex;align-items:center;justify-content:center}
+.step h3{margin:4px 0 2px;font-size:1rem}
+.step p{margin:0;color:var(--muted);font-size:.92rem}
+
+.callout{border:1px solid var(--amber);background:var(--amber-soft);border-radius:var(--radius);padding:18px 22px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.callout h3{margin:0 0 3px;font-family:var(--serif);font-size:1.25rem;color:var(--navy)}
+.callout p{margin:0;color:var(--muted);font-size:.93rem;max-width:42rem}
+
+footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:.88rem;display:grid;gap:6px}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--navy);color:var(--bg);padding:12px 22px;border-radius:999px;font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+html[data-theme="v2"] .toast{color:#0b1522}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:900px){
+  .pipe{grid-template-columns:repeat(4,1fr)}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:1fr 1fr}
+}
+html[data-theme="v2"] .btn.danger{color:#ff9d8f;border-color:#ff9d8f}
+@media(max-width:640px){
+  .mono{white-space:normal;overflow-wrap:anywhere}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .pipe{grid-template-columns:repeat(2,1fr)}
+  .stage-detail{grid-template-columns:1fr}
+  .hero{padding:32px 0 30px}
+  .card{padding:18px}
+  .row{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-in">
+    <div class="themes" role="group" aria-label="Dashboard style">
+      <span>Style</span>
+      <button class="theme-btn" data-theme-btn="v1" aria-pressed="true">V1 Elegant</button>
+      <button class="theme-btn" data-theme-btn="v2" aria-pressed="false">V2 Boardroom</button>
+      <button class="theme-btn" data-theme-btn="v3" aria-pressed="false">V3 Swiss</button>
+      <button class="theme-btn" data-theme-btn="v4" aria-pressed="false">V4 Warm</button>
+      <button class="theme-btn" data-theme-btn="v5" aria-pressed="false">V5 Tech</button>
+    </div>
+    <div class="refresh-box">
+      <span class="dot pulse" aria-hidden="true"></span>
+      <span id="refreshLabel">Auto-refresh in 60s</span>
+      <button class="refresh-btn" id="refreshNow" type="button">Refresh now</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap" style="padding-bottom:0">
+    <h1>The factory floor, at a glance.</h1>
+    <p class="lede">Tickets go in one end, reviewed and approved software comes out the other. Agents do the middle work — Sabari holds the merge gate. This page shows where everything stands right now.</p>
+    <div class="hero-meta">
+      <span class="chip">● Snapshot updated 25 Dec 2026, 8:05 pm IST</span>
+      <span class="chip" id="liveChip">Public repo: checking GitHub…</span>
+      <span class="chip warn">⚑ 1 decision waiting on you — PR #2</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="kpis" aria-label="Factory summary">
+    <div class="kpi"><div class="n">5</div><div class="l">Agents on the floor</div><div class="d">Coordinator, Spec, Builder, Reviewer + you</div></div>
+    <div class="kpi"><div class="n">1</div><div class="l">Open ticket</div><div class="d">Issue #1 — first factory app</div></div>
+    <div class="kpi"><div class="n">1</div><div class="l">PR awaiting approval</div><div class="d">PR #2 · <span class="mono">factory/first-app</span></div></div>
+    <div class="kpi"><div class="n">1</div><div class="l">Live deployment</div><div class="d">Ideas2IT prototype on GitHub Pages</div></div>
+  </div>
+
+  <!-- Pipeline -->
+  <section aria-labelledby="pipe-h">
+    <div class="sec-head"><h2 id="pipe-h">The loop</h2><p>Tap any stage to see who owns it and what happens there. Colour = where the current ticket stands.</p></div>
+    <div class="card">
+      <div class="pipe" id="pipe"></div>
+      <div class="stage-detail">
+        <div><h3 id="stageTitle"></h3><p id="stageDesc"></p></div>
+        <span class="pill teal" id="stageOwner"></span>
+      </div>
+      <div class="sim-row">
+        <button class="btn" id="runSim" type="button">▶ Run a sample request through the loop</button>
+        <button class="btn danger" id="killSwitch" type="button" disabled>■ Kill-switch</button>
+        <span class="sim-note">Simulation for learning — it highlights each stage and writes to the activity log below. No real code is touched.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Agents -->
+  <section aria-labelledby="agents-h">
+    <div class="sec-head"><h2 id="agents-h">Agents</h2><p>The real agent is Astro, coordinating sub-agents per role. You see them through commits, branches, PRs and logs — GitHub is the factory screen.</p></div>
+    <div class="grid3" id="agents"></div>
+  </section>
+
+  <!-- Decision -->
+  <section aria-label="Decision needed">
+    <div class="callout">
+      <div>
+        <h3>Your move, Sabari: review &amp; merge PR #2</h3>
+        <p>Builder agent finished the Factory Task Board app plus this agent dashboard (<span class="mono">agents.html</span>) on branch <span class="mono">factory/first-app</span>. Tests passed. Nothing reaches production until you merge.</p>
+      </div>
+      <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="https://github.com/SabarinathVenkat/Sabari-AI-Explore/pull/2" target="_blank" rel="noopener">Open PR #2 on GitHub ↗</a>
+    </div>
+  </section>
+
+  <!-- Tickets & PRs / Gate & Deploy -->
+  <div class="grid2">
+    <section aria-labelledby="work-h" style="margin-bottom:0">
+      <div class="sec-head"><h2 id="work-h">Tickets &amp; pull requests</h2></div>
+      <div class="card">
+        <div class="row">
+          <div class="row-main">
+            <h3>Issue #1 — Build the first factory app</h3>
+            <p>Learning ticket: create an application through the full loop. Spec written, builder assigned, app delivered as PR #2.</p>
+            <div class="meta">Repo: Sabari-AI-Explore (private) · Risk: low · Status: in review</div>
+          </div>
+          <span class="pill amber">In review</span>
+          <a class="link-btn" href="https://github.com/SabarinathVenkat/Sabari-AI-Explore/issues/1" target="_blank" rel="noopener">Open ↗</a>
+        </div>
+        <div class="row">
+          <div class="row-main">
+            <h3>PR #2 — Factory Task Board + agent dashboard</h3>
+            <p>Branch <span class="mono">factory/first-app</span> · commit <span class="mono">76b7375</span> (app + tests), <span class="mono">1fb9f4e</span> (dashboard). Opened by the builder agent, never committed to main.</p>
+            <div class="meta">Gate: tests passed ✓ · Waiting on: human approver</div>
+          </div>
+          <span class="pill amber">Awaiting you</span>
+          <a class="link-btn" href="https://github.com/SabarinathVenkat/Sabari-AI-Explore/pull/2" target="_blank" rel="noopener">Open ↗</a>
+        </div>
+        <div class="row">
+          <div class="row-main">
+            <h3>Next ticket — not created yet</h3>
+            <p>After PR #2 merges and deploys, the next development request becomes Issue #3 and runs the same loop. Sample idea: “Add a delete-task button to the Task Board.”</p>
+          </div>
+          <span class="pill grey">Queued idea</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="gate-h" style="margin-bottom:0">
+      <div class="sec-head"><h2 id="gate-h">Gate &amp; deployments</h2></div>
+      <div class="card">
+        <div class="row">
+          <div class="row-main">
+            <h3>CI gate — GitHub Actions</h3>
+            <p>Lint, tests and build run on every PR, with a PR evidence checklist. Fail → work returns to the builder agent, not to you.</p>
+            <div class="meta">Last run: Task Board tests passed ✓</div>
+          </div>
+          <span class="pill green">Passing</span>
+        </div>
+        <div class="row">
+          <div class="row-main">
+            <h3>Ideas2IT prototype — live on Pages</h3>
+            <p>Five selectable UI versions (V1–V5) your team can explore. Deployed from the public repo, free, no subscription.</p>
+            <div class="meta">sabarinathvenkat.github.io/ideas2it-prototype</div>
+          </div>
+          <span class="pill green">Live</span>
+          <a class="link-btn" href="https://sabarinathvenkat.github.io/ideas2it-prototype/" target="_blank" rel="noopener">Visit ↗</a>
+        </div>
+        <div class="row">
+          <div class="row-main">
+            <h3>Factory Task Board — not in production yet</h3>
+            <p>Built and tested on its branch. It goes live only after you merge PR #2 — that merge is the deploy trigger, followed by smoke tests.</p>
+          </div>
+          <span class="pill amber">Pre-prod</span>
+        </div>
+        <div class="row">
+          <div class="row-main">
+            <h3>Guardrails always on</h3>
+            <p>No direct commits to main · reviewers scale with risk (low 1, medium 2, high 3 + security) · unclear tickets go to “Needs human” · coordinator kill-switch can halt the loop.</p>
+          </div>
+          <span class="pill teal">Enforced</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div style="height:34px"></div>
+
+  <!-- Repos -->
+  <section aria-labelledby="repos-h">
+    <div class="sec-head"><h2 id="repos-h">Repositories</h2><p>Private work stays private; only the team prototype is public.</p></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="row" style="border:0;padding:0">
+          <div class="row-main">
+            <h3>Sabari-AI-Explore <span class="pill grey">Private</span></h3>
+            <p>The factory repo: ticket template, agent prompts, CI gate, context pack, spec template, roadmap, books — and the Task Board work on <span class="mono">factory/first-app</span>.</p>
+            <div class="meta">Factory setup commit <span class="mono">08ea1e1</span></div>
+          </div>
+          <a class="link-btn" href="https://github.com/SabarinathVenkat/Sabari-AI-Explore" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row" style="border:0;padding:0">
+          <div class="row-main">
+            <h3>ideas2it-prototype <span class="pill green">Public</span></h3>
+            <p>Only the 5-version Ideas2IT UI prototype, published free via GitHub Pages for your team. Books and factory internals are not in here.</p>
+            <div class="meta">Published commit <span class="mono">ce64bdf</span> · <span id="repoLiveMeta">live details loading…</span></div>
+          </div>
+          <a class="link-btn" href="https://github.com/SabarinathVenkat/ideas2it-prototype" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Commits + log -->
+  <div class="grid2">
+    <section aria-labelledby="commits-h" style="margin-bottom:0">
+      <div class="sec-head"><h2 id="commits-h">Recent commits</h2></div>
+      <div class="card">
+        <p style="margin:0 0 6px;font-size:.85rem;color:var(--muted)"><strong style="color:var(--ink)">Factory snapshot</strong> (private repo, as of 25 Dec 2026):</p>
+        <div id="snapshotCommits"></div>
+        <p style="margin:16px 0 6px;font-size:.85rem;color:var(--muted)"><strong style="color:var(--ink)">Live from GitHub</strong> — public <span class="mono">ideas2it-prototype</span> repo, fetched when this page opens and every 60 seconds:</p>
+        <div id="liveCommits"><p style="color:var(--muted);margin:0">Checking GitHub…</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="log-h" style="margin-bottom:0">
+      <div class="sec-head"><h2 id="log-h">Activity log</h2></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <p style="color:var(--muted);font-size:.88rem;margin:12px 2px 0">Real factory events from the snapshot. Running the sample loop above appends simulated lines here, clearly marked <span class="mono">SIM</span>.</p>
+    </section>
+  </div>
+
+  <div style="height:34px"></div>
+
+  <!-- Next steps -->
+  <div class="grid2">
+    <section aria-labelledby="next-h" style="margin-bottom:0">
+      <div class="sec-head"><h2 id="next-h">Next steps</h2></div>
+      <div class="card steps">
+        <div class="step"><div><h3>You review &amp; merge PR #2</h3><p>Check the Task Board files and test evidence on GitHub. Merging completes your first full factory cycle.</p></div></div>
+        <div class="step"><div><h3>Deploy + smoke test</h3><p>Merge triggers deployment; agents run smoke tests on production and attach a screenshot/video as evidence. Problems → rollback.</p></div></div>
+        <div class="step"><div><h3>Send the next development request</h3><p>One clear ticket — goal, acceptance criteria, risk. Agents spec, build, gate and review; you approve the merge again.</p></div></div>
+        <div class="step"><div><h3>Optionally: automatic ticket pickup</h3><p>A scheduled check can watch for new <span class="mono">factory:ticket</span> issues each morning so the loop starts without a WhatsApp message.</p></div></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="start-h" style="margin-bottom:0">
+      <div class="sec-head"><h2 id="start-h">Starting a new request</h2></div>
+      <div class="card">
+        <div class="row">
+          <div class="row-main"><h3>WhatsApp — the easy door</h3><p>Message Astro: “New request: add a delete-task button.” Ticket, agents and PR link all come back in the same chat.</p></div>
+          <span class="pill teal">Recommended</span>
+        </div>
+        <div class="row">
+          <div class="row-main"><h3>GitHub Issue — the team door</h3><p>You or a teammate creates the ticket in GitHub, then tell Astro “run ticket #3”. The issue stays the permanent record.</p></div>
+          <a class="link-btn" href="https://github.com/SabarinathVenkat/Sabari-AI-Explore/issues" target="_blank" rel="noopener">Issues ↗</a>
+        </div>
+        <div class="row">
+          <div class="row-main"><h3>Muse app — same Astro</h3><p>Identical to WhatsApp, just a different door. Astro enters the picture wherever the ticket starts; you never manage branches.</p></div>
+        </div>
+        <div class="sim-row">
+          <button class="btn ghost" id="copyTemplate" type="button">Copy a ticket template</button>
+          <button class="btn ghost" id="copyTeamLink" type="button">Copy team prototype link</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div style="height:34px"></div>
+
+  <footer>
+    <div><strong style="color:var(--ink)">What is live, what is a snapshot?</strong> The public <span class="mono">ideas2it-prototype</span> commits above are fetched live from GitHub's public API each time this page opens (and on the 60-second auto-refresh). Everything about the private <span class="mono">Sabari-AI-Explore</span> repo — tickets, PR #2, agents, gate — is a snapshot from 25 Dec 2026, 8:05 pm IST, because a public page cannot read a private repo. Ask Astro on WhatsApp to refresh the snapshot after each factory run and this dashboard will be updated.</div>
+    <div>Rule of the factory: agents open PRs, humans approve merges. Nothing reaches production without Sabari.</div>
+  </footer>
+
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- themes V1-V5 ---------- */
+  var themeBtns = document.querySelectorAll("[data-theme-btn]");
+  themeBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.documentElement.setAttribute("data-theme", btn.getAttribute("data-theme-btn"));
+      themeBtns.forEach(function(b){ b.setAttribute("aria-pressed", b===btn ? "true" : "false"); });
+      toast(btn.textContent.trim() + " style applied");
+    });
+  });
+
+  /* ---------- pipeline ---------- */
+  var stages = [
+    {icon:"①", t:"Intake", s:"done", owner:"Owner: Sabari / team",
+     d:"A development request becomes a ticket: goal, acceptance criteria, risk (low / medium / high), out of scope. Vague tickets stop here as “Needs human” — agents never guess the requirement.",
+     sim:"Ticket created — goal, acceptance criteria and risk recorded."},
+    {icon:"②", t:"Spec", s:"done", owner:"Owner: Spec agent",
+     d:"The spec agent turns the ticket plus the repo context pack into a written spec. For high-risk work you approve the spec before any code is written.",
+     sim:"Spec agent wrote the spec from ticket + context pack."},
+    {icon:"③", t:"Builder", s:"done", owner:"Owner: Builder agent",
+     d:"The builder agent works on its own branch (e.g. factory/first-app), writes the feature and its tests, and opens a pull request. It never commits directly to main.",
+     sim:"Builder agent branched, built the feature + tests, opened a PR."},
+    {icon:"④", t:"Gate / CI", s:"done", owner:"Owner: GitHub Actions",
+     d:"Lint, tests and build run automatically on the PR, alongside an evidence checklist. A red gate sends work back to the builder — it never reaches you broken.",
+     sim:"Gate green — lint, tests and build all passed."},
+    {icon:"⑤", t:"Reviewers", s:"idle", owner:"Owner: Reviewer agents",
+     d:"Reviewer agents check the PR, scaled by risk: low = 1 reviewer, medium = 2, high = 3 plus a security review. A preview (PR) environment lets the feature be tried safely before production.",
+     sim:"Reviewer agent approved — no blocking findings."},
+    {icon:"⑥", t:"Approver", s:"waiting", owner:"Owner: Sabari (human)",
+     d:"You are the human gate. Read the PR summary and evidence, then merge or send it back. This is where the current ticket sits: PR #2 is waiting for your merge.",
+     sim:"Human approver merged the PR. (In real life, this click is yours.)"},
+    {icon:"⑦", t:"Deploy", s:"idle", owner:"Owner: Continuous deploy",
+     d:"Merge triggers deployment to production, followed by smoke tests. If production misbehaves, rollback to the previous version is one step.",
+     sim:"Deployed to production; smoke tests passed."},
+    {icon:"⑧", t:"Evidence", s:"idle", owner:"Owner: Coordinator",
+     d:"The loop closes with proof: a product video or screenshot of the shipped feature, the ticket closed, and docs/books updated in git. Then the factory is ready for the next ticket.",
+     sim:"Evidence captured, ticket closed, docs updated in git."}
+  ];
+  var pipe = $("pipe");
+  stages.forEach(function(st, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "stage " + st.s;
+    b.setAttribute("aria-pressed", i===5 ? "true" : "false");
+    b.innerHTML = '<div class="ic" aria-hidden="true">'+st.icon+'</div><div class="t">'+st.t+'</div><div class="s">'+
+      (st.s==="done" ? "✓ Done" : st.s==="waiting" ? "⚑ Waiting" : "○ Ready") + '</div>';
+    b.addEventListener("click", function(){ selectStage(i); });
+    pipe.appendChild(b);
+  });
+  function selectStage(i){
+    var st = stages[i];
+    $("stageTitle").textContent = st.icon + "  " + st.t;
+    $("stageDesc").textContent = st.d;
+    $("stageOwner").textContent = st.owner;
+    Array.prototype.forEach.call(pipe.children, function(el, j){
+      el.setAttribute("aria-pressed", j===i ? "true" : "false");
+    });
+  }
+  selectStage(5);
+
+  /* ---------- agents ---------- */
+  var agents = [
+    {n:"Astro", role:"Coordinator agent", pill:["green","● Monitoring"], ini:"A",
+     p:"Runs the loop end to end: assigns roles, watches the gate, holds the kill-switch, reports back on WhatsApp and keeps this dashboard and the books updated.",
+     last:"Last action: added agent dashboard to PR #2 (1fb9f4e)."},
+    {n:"Spec Agent", role:"Ticket → specification", pill:["teal","Ready"], ini:"S",
+     p:"Reads the ticket and context pack, writes the spec the builder will follow. Flags unclear work as “Needs human” instead of guessing.",
+     last:"Last action: spec for Issue #1, the first factory app."},
+    {n:"Builder Agent", role:"Branch → code → PR", pill:["amber","Awaiting merge"], ini:"B",
+     p:"Builds on its own branch, adds tests, opens the pull request. This is the agent that created PR #2 — the same job GitHub's Copilot Agents tab does, coordinated by Astro.",
+     last:"Last action: Task Board app + tests, commit 76b7375."},
+    {n:"Reviewer Agent", role:"QA + security review", pill:["teal","Ready"], ini:"R",
+     p:"Reviews PRs against the spec and evidence checklist; reviewer count scales with ticket risk, with a security pass on high-risk work.",
+     last:"Standing by for the next PR after #2 merges."},
+    {n:"Sabari", role:"Human approver", pill:["amber","⚑ Action needed"], ini:"S",
+     p:"The one role no agent can take: approve the spec on risky work and merge the PR. Your merge is the deploy trigger — and the factory's safety guarantee.",
+     last:"Next action: review & merge PR #2."}
+  ];
+  var agentsEl = $("agents");
+  agents.forEach(function(a){
+    var card = document.createElement("article");
+    card.className = "agent";
+    card.innerHTML =
+      '<div class="agent-top"><div class="avatar" aria-hidden="true">'+a.ini+'</div>'+
+      '<div style="flex:1;min-width:0"><h3>'+a.n+'</h3><div class="role">'+a.role+'</div></div>'+
+      '<span class="pill '+a.pill[0]+'">'+a.pill[1]+'</span></div>'+
+      '<p>'+a.p+'</p><div class="last">'+a.last+'</div>';
+    agentsEl.appendChild(card);
+  });
+
+  /* ---------- snapshot commits ---------- */
+  var snapshot = [
+    {h:"1fb9f4e", m:"Add agent activity dashboard (agents.html) to PR #2", w:"Builder · Sabari-AI-Explore"},
+    {h:"76b7375", m:"Factory Task Board app + tests — PR #2 opened", w:"Builder · factory/first-app"},
+    {h:"08ea1e1", m:"Real factory setup: tracker, agent prompts, CI gate, context pack, roadmap", w:"Coordinator · Sabari-AI-Explore"},
+    {h:"ce64bdf", m:"Publish 5-version Ideas2IT prototype (index.html + README)", w:"Coordinator · ideas2it-prototype"}
+  ];
+  $("snapshotCommits").innerHTML = snapshot.map(function(c){
+    return '<div class="row"><div class="row-main"><h3 style="font-size:.95rem">'+c.m+'</h3>'+
+      '<div class="meta">'+c.w+'</div></div><span class="mono">'+c.h+'</span></div>';
+  }).join("");
+
+  /* ---------- activity log ---------- */
+  var logEl = $("log");
+  function logLine(time, msg){
+    var div = document.createElement("div");
+    div.innerHTML = '<span class="lt">'+time+'</span>';
+    div.appendChild(document.createTextNode(msg));
+    logEl.appendChild(div);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+  [
+    ["25 Dec", "Ideas2IT prototype live on GitHub Pages — team link verified (ce64bdf)."],
+    ["25 Dec", "Factory setup pushed to Sabari-AI-Explore (08ea1e1): tracker, agents, gate."],
+    ["25 Dec", "Issue #1 created — first learning ticket for the factory."],
+    ["25 Dec", "Builder agent: branch factory/first-app, Task Board built, tests passed (76b7375)."],
+    ["25 Dec", "PR #2 opened by builder agent — awaiting human approver."],
+    ["25 Dec", "Agent dashboard added to PR #2 (1fb9f4e). Coordinator monitoring."]
+  ].forEach(function(e){ logLine(e[0], e[1]); });
+
+  /* ---------- simulation + kill-switch ---------- */
+  var simTimer = null, simStep = 0;
+  var runBtn = $("runSim"), killBtn = $("killSwitch");
+  function stopSim(msg){
+    if (simTimer) { clearInterval(simTimer); simTimer = null; }
+    Array.prototype.forEach.call(pipe.children, function(el){ el.classList.remove("running"); });
+    runBtn.disabled = false; killBtn.disabled = true;
+    runBtn.textContent = "▶ Run a sample request through the loop";
+    if (msg) logLine("SIM", msg);
+  }
+  runBtn.addEventListener("click", function(){
+    if (simTimer) return;
+    simStep = 0; runBtn.disabled = true; killBtn.disabled = false;
+    runBtn.textContent = "Running sample loop…";
+    logLine("SIM", "Sample request received: “Add a delete-task button.”");
+    simTimer = setInterval(function(){
+      Array.prototype.forEach.call(pipe.children, function(el){ el.classList.remove("running"); });
+      if (simStep >= stages.length) { stopSim("Loop complete — factory ready for the next ticket."); return; }
+      var st = stages[simStep];
+      pipe.children[simStep].classList.add("running");
+      selectStage(simStep);
+      logLine("SIM", st.t + " — " + st.sim);
+      simStep++;
+    }, 1400);
+  });
+  killBtn.addEventListener("click", function(){
+    stopSim("■ Kill-switch pressed by coordinator — loop halted safely. No partial deploy.");
+    toast("Kill-switch: sample loop halted");
+  });
+
+  /* ---------- live public GitHub data ---------- */
+  var countdown = 60;
+  function fmtDate(iso){
+    try { return new Date(iso).toLocaleDateString("en-IN", {day:"numeric", month:"short", year:"numeric"}); }
+    catch(e){ return iso; }
+  }
+  function fetchLive(){
+    $("liveChip").textContent = "Public repo: checking GitHub…";
+    fetch("https://api.github.com/repos/SabarinathVenkat/ideas2it-prototype/commits?per_page=5", {
+      headers: { "Accept": "application/vnd.github+json" }
+    }).then(function(r){
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function(commits){
+      if (!Array.isArray(commits) || !commits.length) throw new Error("empty");
+      $("liveCommits").innerHTML = commits.map(function(c){
+        var msg = (c.commit && c.commit.message ? c.commit.message : "").split("\n")[0];
+        var when = c.commit && c.commit.author ? fmtDate(c.commit.author.date) : "";
+        var div = document.createElement("div");
+        div.className = "row";
+        div.innerHTML = '<div class="row-main"><h3 style="font-size:.95rem"></h3><div class="meta">'+when+'</div></div><span class="mono">'+
+          String(c.sha || "").slice(0,7)+'</span>';
+        div.querySelector("h3").textContent = msg;
+        return div.outerHTML;
+      }).join("");
+      var now = new Date().toLocaleTimeString("en-IN", {hour:"numeric", minute:"2-digit"});
+      $("liveChip").textContent = "● Public repo live from GitHub · checked " + now;
+      $("repoLiveMeta").textContent = "latest commit " + String(commits[0].sha||"").slice(0,7) +
+        " · " + fmtDate(commits[0].commit.author.date);
+    }).catch(function(){
+      $("liveChip").textContent = "Public repo: live check unavailable — showing snapshot";
+      $("repoLiveMeta").textContent = "live check unavailable right now";
+      $("liveCommits").innerHTML = '<p style="color:var(--muted);margin:0">Could not reach GitHub just now. ' +
+        'The snapshot above still holds — latest known public commit <span class="mono">ce64bdf</span>. ' +
+        '<a href="https://github.com/SabarinathVenkat/ideas2it-prototype/commits" target="_blank" rel="noopener">View commits on GitHub ↗</a></p>';
+    });
+  }
+  setInterval(function(){
+    countdown--;
+    if (countdown <= 0) { countdown = 60; fetchLive(); }
+    $("refreshLabel").textContent = "Auto-refresh in " + countdown + "s";
+  }, 1000);
+  $("refreshNow").addEventListener("click", function(){
+    countdown = 60;
+    $("refreshLabel").textContent = "Auto-refresh in 60s";
+    fetchLive();
+    toast("Refreshing live GitHub data…");
+  });
+  fetchLive();
+
+  /* ---------- copy helpers ---------- */
+  function copyText(text, okMsg){
+    function done(){ toast(okMsg); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ toast("Copy failed — long-press to copy manually"); }
+      document.body.removeChild(ta);
+    }
+  }
+  $("copyTemplate").addEventListener("click", function(){
+    copyText("New factory request\nGoal: \nAcceptance criteria: \nRisk (low/medium/high): \nOut of scope: ",
+      "Ticket template copied — paste it to Astro on WhatsApp");
+  });
+  $("copyTeamLink").addEventListener("click", function(){
+    copyText("Hi team, please explore our Ideas2IT UI redesign prototype: https://sabarinathvenkat.github.io/ideas2it-prototype/ — try all 5 versions using the V1–V5 selector, and share which you like best.",
+      "Team message + prototype link copied");
+  });
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+  }
+})();
+</script>
+</body>
+</html>

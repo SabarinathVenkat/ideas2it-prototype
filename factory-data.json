@@ -1,40 +1,45 @@
 {
-  "updated_at": "2026-12-25T20:18:44+05:30",
-  "stage": "Complete",
-  "agents": [
-    {
-      "name": "Coordinator Astro",
-      "status": "active"
+    "agents": [
+        {
+            "name": "Coordinator Astro",
+            "status": "active"
+        },
+        {
+            "name": "Spec",
+            "status": "done"
+        },
+        {
+            "name": "Builder",
+            "status": "done"
+        },
+        {
+            "name": "Reviewer",
+            "status": "idle"
+        },
+        {
+            "name": "Human Approver Sabari",
+            "status": "done"
+        }
+    ],
+    "dashboard": "https://sabarinathvenkat.github.io/ideas2it-prototype/factory.html",
+    "deployment": "https://sabarinathvenkat.github.io/ideas2it-prototype/",
+    "deployment_at": "2026-12-25T20:56:09+05:30",
+    "deployment_commit": "3292892b3ca7625495ddf8d1de8e510179b760cf",
+    "deployment_message": "Deploy Factory Task Board app",
+    "deployment_status": "live",
+    "issue": "https://github.com/SabarinathVenkat/Sabari-AI-Explore/issues/1",
+    "issue_status": "closed",
+    "issue_title": "[Factory] First ticket: pick test repo + small feature",
+    "latest_commits": {
+        "Sabari-AI-Explore": "ee4902f44f857ad03e74bc07db8fadd68e922463",
+        "ideas2it-prototype": "3292892b3ca7625495ddf8d1de8e510179b760cf"
     },
-    {
-      "name": "Spec",
-      "status": "done"
-    },
-    {
-      "name": "Builder",
-      "status": "done"
-    },
-    {
-      "name": "Reviewer",
-      "status": "idle"
-    },
-    {
-      "name": "Human Approver Sabari",
-      "status": "done"
-    }
-  ],
-  "issue": "https://github.com/SabarinathVenkat/Sabari-AI-Explore/issues/1",
-  "issue_status": "closed",
-  "issue_title": "[Factory] First ticket: pick test repo + small feature",
-  "pr": "https://github.com/SabarinathVenkat/Sabari-AI-Explore/pull/2",
-  "pr_status": "merged",
-  "pr_title": "[Factory] Task Board app - first loop",
-  "pr_merged_at": "2026-12-25T20:12:41+05:30",
-  "deployment": "https://sabarinathvenkat.github.io/ideas2it-prototype/",
-  "deployment_status": "live",
-  "dashboard": "https://sabarinathvenkat.github.io/ideas2it-prototype/factory.html",
-  "latest_commits": {
-    "Sabari-AI-Explore": "ee4902f44f857ad03e74bc07db8fadd68e922463",
-    "ideas2it-prototype": "f48dc9868011d1450c31401ad6168a9846b08584"
-  }
+    "open_issues": 0,
+    "open_prs": 0,
+    "pr": "https://github.com/SabarinathVenkat/Sabari-AI-Explore/pull/2",
+    "pr_merged_at": "2026-12-25T20:12:41+05:30",
+    "pr_status": "merged",
+    "pr_title": "[Factory] Task Board app - first loop",
+    "stage": "Complete",
+    "updated_at": "2026-12-25T21:03:31+05:30"
 }

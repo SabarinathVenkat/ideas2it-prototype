@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Ideas2IT — Redesigned Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1f3a; --navy-2:#102a4c; --ink:#16233a; --body:#475569; --muted:#7a8799;
+  --bg:#ffffff; --bg-soft:#f6f8fa; --bg-line:#e6ebf1; --line:#dde4ec;
+  --teal:#0f766e; --teal-dark:#0b5e57; --teal-soft:#e6f2f0;
+  --amber:#b7791f; --amber-soft:#faf3e3;
+  --radius:14px; --shadow:0 1px 2px rgba(11,31,58,.04),0 12px 32px -12px rgba(11,31,58,.10);
+  --shadow-lg:0 2px 4px rgba(11,31,58,.04),0 24px 56px -20px rgba(11,31,58,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hanken Grotesk",system-ui,-apple-system,sans-serif;line-height:1.65;font-size:16.5px;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;min-height:44px}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.12;letter-spacing:-.015em;margin:0;color:var(--navy)}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--teal)}
+.mono{font-family:"IBM Plex Mono",monospace}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+::selection{background:var(--teal-soft)}
+
+/* prototype strip — discreet */
+.proto{background:var(--navy);color:#cbd8ea;font-size:12.5px;letter-spacing:.04em;text-align:center;padding:8px 16px}
+.proto b{color:#fff;font-weight:700;letter-spacing:.14em;font-size:11px;text-transform:uppercase;margin-right:8px}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--bg-line)}
+.nav{display:flex;align-items:center;gap:36px;height:72px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:34px;height:34px;border:1.5px solid var(--navy);border-radius:8px;display:grid;place-items:center;color:var(--navy);font-family:Newsreader,serif;font-weight:600;font-size:15px}
+.logo-name{font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--navy);line-height:1.05}
+.logo-name small{display:block;font-family:"IBM Plex Mono",monospace;font-size:8.5px;letter-spacing:.22em;color:var(--amber);font-weight:500;margin-top:2px}
+.nav-links{display:flex;gap:2px}
+.nav-links a{padding:9px 13px;color:var(--body);font-weight:600;font-size:14.5px;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.nav-links a:hover{color:var(--navy);border-bottom-color:var(--teal)}
+.nav-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;padding:11px 20px;font-weight:700;font-size:14.5px;border:1px solid transparent;transition:background .2s,border-color .2s,color .2s;min-height:44px;white-space:nowrap}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:hover{background:var(--navy-2)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:var(--teal-dark)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--navy)}
+.btn-ghost:hover{border-color:var(--navy)}
+.btn-light{background:#fff;color:var(--navy)}
+.btn-light:hover{background:var(--bg-soft)}
+.btn-outline-light{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.btn-outline-light:hover{border-color:#fff}
+.burger{display:none;margin-left:auto;background:#fff;border:1px solid var(--line);color:var(--navy);border-radius:9px;width:44px;font-size:18px}
+.mobile-menu{display:none;border-top:1px solid var(--bg-line);padding:8px 28px 16px;background:#fff}
+.mobile-menu a{display:block;padding:13px 2px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--bg-line)}
+.mobile-menu.open{display:block}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#fbfcfe 0%,var(--bg-soft) 100%);border-bottom:1px solid var(--bg-line)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;padding:88px 0 72px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--teal)}
+.hero h1{font-size:clamp(42px,5.2vw,66px);margin:24px 0 22px}
+.lede{font-size:18px;color:var(--body);max-width:540px;margin:0 0 34px;line-height:1.7}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{margin-top:36px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;display:flex;gap:32px;flex-wrap:wrap}
+.hero-note span b{display:block;font-family:Newsreader,serif;font-size:24px;font-weight:600;color:var(--navy);line-height:1.1}
+
+/* dashboard panel — quiet, boardroom */
+.dash{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow-lg)}
+.dash-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--bg-line)}
+.dash-head .t{font-family:Newsreader,serif;font-size:20px;font-weight:600;color:var(--navy)}
+.dash-head .s{color:var(--muted);font-size:10.5px;font-family:"IBM Plex Mono",monospace;letter-spacing:.14em;margin-top:3px}
+.live{color:var(--teal);font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;border:1px solid #bfe0da;background:var(--teal-soft);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:6px 0 4px}
+.stat{padding:20px 18px 18px 0;border-bottom:1px solid var(--bg-line)}
+.stat:nth-child(odd){border-right:1px solid var(--bg-line);padding-right:20px}
+.stat:nth-child(even){padding-left:20px}
+.stat:nth-child(3),.stat:nth-child(4){border-bottom:0}
+.stat .label{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.stat .value{font-family:Newsreader,serif;font-size:40px;font-weight:600;color:var(--navy);margin:4px 0 2px;line-height:1.05}
+.stat .value i{font-style:normal;color:var(--teal)}
+.stat .value .a{color:var(--amber)}
+.stat .sub{font-size:12.5px;color:var(--muted);line-height:1.5}
+.chart{padding-top:20px;border-top:1px solid var(--bg-line);margin-top:14px}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+.chart-head b{font-size:13px;color:var(--ink);font-weight:700}
+.chart-head span{color:var(--teal);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em}
+.bars{display:flex;align-items:flex-end;gap:7px;height:76px}
+.bar{flex:1;border-radius:3px 3px 0 0;background:#dbe4ef;transition:background .2s}
+.bar.hot{background:#5aa79e}.bar.amber{background:var(--amber)}
+.bar:hover{background:var(--navy)}
+.chart-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:10.5px;font-family:"IBM Plex Mono",monospace;margin-top:8px}
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:20px;border-top:1px solid var(--bg-line)}
+.pipe{padding:16px 12px 2px 0;font-size:12px;color:var(--muted);line-height:1.5}
+.pipe b{display:block;color:var(--navy);font-size:13px;margin-bottom:1px}
+.pipe .ok{color:var(--teal);font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em}
+
+/* trusted */
+.trusted{padding:44px 0 52px;text-align:center}
+.trusted p{color:var(--muted);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;margin:0 0 22px}
+.names{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 48px;color:#8a97a9;font-family:Newsreader,serif;font-weight:600;font-size:20px}
+.names span{transition:color .2s}
+.names span:hover{color:var(--navy)}
+
+/* sections */
+section{padding:96px 0}
+.sec-tag{font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.sec-tag::after{content:"";flex:0 0 40px;height:1px;background:var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:48px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(32px,3.8vw,46px);max-width:620px}
+.sec-head p{color:var(--body);max-width:430px;margin:0;font-size:16px;line-height:1.7}
+
+/* partner */
+.partner{background:#fff;border:1px solid var(--line);border-radius:18px;padding:48px;display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center;box-shadow:var(--shadow)}
+.partner-badge{background:var(--navy);color:#fff;border-radius:14px;padding:44px 28px;text-align:center}
+.partner-badge .pb-logo{font-family:Newsreader,serif;font-weight:600;font-size:32px;letter-spacing:-.01em}
+.partner-badge .pb-logo span{color:#7fc8bd}
+.partner-badge hr{border:0;border-top:1px solid rgba(255,255,255,.18);margin:26px 36px}
+.partner-badge .pb-open{font-family:Newsreader,serif;font-weight:500;font-size:24px;line-height:1.3}
+.partner-badge .pb-sub{color:#9db2cc;font-size:12.5px;letter-spacing:.08em;margin-top:8px;text-transform:uppercase}
+.partner h2{font-size:clamp(30px,3.4vw,42px);margin:16px 0 16px}
+.partner p{color:var(--body);margin:0 0 28px;max-width:560px;line-height:1.75}
+.chip{display:inline-block;border:1px solid #bfe0da;background:var(--teal-soft);color:var(--teal-dark);border-radius:999px;padding:5px 13px;font-size:12px;font-weight:700;letter-spacing:.04em}
+
+/* services */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.filter{background:#fff;border:1px solid var(--line);color:var(--body);border-radius:999px;padding:9px 18px;font-weight:600;font-size:14px;transition:all .2s}
+.filter:hover{color:var(--navy);border-color:var(--navy)}
+.filter.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;transition:border-color .25s,box-shadow .25s}
+.svc:hover{border-color:#c3d0de;box-shadow:var(--shadow)}
+.svc.hide{display:none}
+.svc .need{display:block;font-family:Newsreader,serif;font-style:italic;font-size:18px;color:var(--navy);margin-bottom:16px}
+.svc .powered{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;color:var(--teal);text-transform:uppercase;margin-bottom:8px}
+.svc h3{font-size:25px;margin-bottom:18px}
+.svc ul{margin:0;padding:0;list-style:none;display:grid;gap:11px}
+.svc li{color:var(--body);font-size:14.5px;padding-left:20px;position:relative;line-height:1.6}
+.svc li::before{content:"—";position:absolute;left:0;color:var(--amber)}
+.svc li b{color:var(--ink);font-weight:700}
+
+/* platforms — navy chapter */
+.platforms{background:var(--navy);color:#dbe5f2}
+.platforms .sec-tag{color:#7fc8bd}
+.platforms .sec-tag::after{background:rgba(255,255,255,.2)}
+.platforms h2{color:#fff}
+.platforms h2 em{color:#7fc8bd}
+.platforms .sec-head p{color:#a9bcd4}
+.plat-layout{display:grid;grid-template-columns:320px 1fr;gap:24px;align-items:start}
+.plat-list{display:grid;gap:8px}
+.plat-btn{text-align:left;background:transparent;border:1px solid rgba(255,255,255,.14);color:#e8eff8;border-radius:11px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;transition:background .2s,border-color .2s}
+.plat-btn b{font-family:Newsreader,serif;font-size:18px;font-weight:600;display:block;line-height:1.25}
+.plat-btn small{color:#93a9c4;font-size:12.5px}
+.plat-btn .arrow{color:#5f7896;transition:color .2s,transform .2s}
+.plat-btn:hover{border-color:rgba(255,255,255,.32)}
+.plat-btn.active{background:rgba(255,255,255,.06);border-color:#7fc8bd}
+.plat-btn.active .arrow{color:#7fc8bd;transform:translateX(2px)}
+.plat-detail{background:#fff;color:var(--ink);border-radius:16px;padding:40px;min-height:360px;box-shadow:var(--shadow-lg)}
+.plat-detail h3{font-size:34px;margin:16px 0 14px}
+.plat-detail p{color:var(--body);max-width:600px;margin:0 0 28px;font-size:16.5px;line-height:1.75}
+.plat-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--bg-line)}
+.plat-metrics div{padding:20px 18px 4px 0}
+.plat-metrics div+div{padding-left:20px;border-left:1px solid var(--bg-line)}
+.plat-metrics b{font-family:Newsreader,serif;font-size:28px;font-weight:600;color:var(--navy);display:block;line-height:1.15}
+.plat-metrics span{color:var(--muted);font-size:12.5px}
+
+/* outcomes */
+.out-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.out{padding:36px 30px}
+.out+.out{border-left:1px solid var(--bg-line)}
+.out .big{font-family:Newsreader,serif;font-size:52px;font-weight:600;color:var(--navy);line-height:1.05}
+.out .big i{font-style:normal;color:var(--teal)} .out .big .a{color:var(--amber)}
+.out p{color:var(--body);font-size:14px;margin:12px 0 0;line-height:1.65}
+.meter{height:3px;background:var(--bg-line);border-radius:99px;margin-top:22px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--teal);border-radius:99px;width:0;transition:width 1.2s ease}
+.meter.amber i{background:var(--amber)}
+
+/* industries + process */
+.ind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ind{border:1px solid var(--line);border-radius:var(--radius);padding:32px;background:#fff;transition:border-color .25s,box-shadow .25s}
+.ind:hover{border-color:#c3d0de;box-shadow:var(--shadow)}
+.ind .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--teal);background:var(--teal-soft);margin-bottom:20px}
+.ind:nth-child(2) .ic{color:var(--amber);background:var(--amber-soft)}
+.ind h3{font-size:22px;margin-bottom:10px}
+.ind p{color:var(--body);font-size:14.5px;margin:0;line-height:1.7}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.step{border-top:1px solid var(--line);padding-top:24px;position:relative}
+.step::before{content:"";position:absolute;top:-1px;left:0;width:36px;height:2px;background:var(--teal)}
+.step:nth-child(3)::before{background:var(--amber)}
+.step .n{font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:11px;letter-spacing:.16em}
+.step h3{font-size:21px;margin:10px 0 8px}
+.step p{color:var(--body);font-size:14.5px;margin:0;line-height:1.7}
+
+/* locations */
+.loc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.loc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:border-color .25s,box-shadow .25s}
+.loc:hover{border-color:#c3d0de;box-shadow:var(--shadow)}
+.loc .city{font-family:Newsreader,serif;font-size:25px;font-weight:600;color:var(--navy)}
+.loc .role{color:var(--teal);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:8px 0 14px}
+.loc p{color:var(--body);font-size:14px;margin:0;line-height:1.7}
+.loc.hq{border-top:3px solid var(--amber)}
+.loc.hq .role{color:var(--amber)}
+
+/* method */
+.method{background:var(--bg-soft);border-top:1px solid var(--bg-line);border-bottom:1px solid var(--bg-line)}
+.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.brand-sheet{background:#fff;border:1px solid var(--line);border-radius:16px;padding:36px;box-shadow:var(--shadow)}
+.brand-sheet h3{font-size:25px;margin-bottom:6px}
+.brand-sheet .bs-sub{color:var(--muted);font-size:13.5px;margin-bottom:24px}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
+.swatch{border-radius:10px;padding:12px 10px;min-height:88px;display:flex;flex-direction:column;justify-content:flex-end;font-size:11px;font-weight:700;border:1px solid var(--bg-line)}
+.swatch span{font-family:"IBM Plex Mono",monospace;font-weight:400;opacity:.8}
+.bs-rules{margin:0;padding-left:18px;color:var(--body);font-size:14px;display:grid;gap:8px;line-height:1.6}
+.bs-rules b{color:var(--ink)}
+.skills{display:grid;gap:16px}
+.skill{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;gap:20px}
+.skill .num-badge{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #bfe0da;background:var(--teal-soft);color:var(--teal-dark);display:grid;place-items:center;font-family:Newsreader,serif;font-weight:600;font-size:17px}
+.skill:nth-child(3) .num-badge{border-color:#ecd9ae;background:var(--amber-soft);color:var(--amber)}
+.skill h3{font-size:20px;margin-bottom:6px}
+.skill p{color:var(--body);font-size:14.5px;margin:0;line-height:1.7}
+
+/* CTA */
+.cta{background:var(--navy);border-radius:20px;padding:72px 48px;text-align:center;color:#c9d7ea}
+.cta .chip{background:transparent;border-color:rgba(127,200,189,.5);color:#7fc8bd}
+.cta h2{color:#fff;font-size:clamp(32px,4vw,48px);max-width:720px;margin:22px auto 18px}
+.cta h2 em{color:#7fc8bd}
+.cta p{color:#a9bcd4;max-width:560px;margin:0 auto 36px;font-size:16.5px;line-height:1.75}
+.cta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* footer */
+footer{background:var(--navy);color:#a9bcd4;padding:72px 0 40px}
+footer .logo-mark{border-color:rgba(255,255,255,.5);color:#fff}
+footer .logo-name{color:#fff}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+footer h4{color:#fff;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin:4px 0 18px}
+footer a{display:block;padding:6px 0;font-size:14.5px;transition:color .2s}
+footer a:hover{color:#fff}
+.foot-note{border-top:1px solid rgba(255,255,255,.14);padding-top:24px;font-size:12.5px;color:#7e93b0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;line-height:1.7}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.meter i{transition:none}}
+@media(max-width:980px){
+  .nav-links,.nav-cta{display:none}.burger{display:block}
+  .hero-grid{grid-template-columns:1fr;gap:48px;padding:56px 0 56px}
+  .partner,.method-grid{grid-template-columns:1fr}
+  .partner{padding:32px;gap:32px}
+  .plat-layout{grid-template-columns:1fr}
+  .plat-list{grid-template-columns:1fr 1fr}
+  .out-grid{grid-template-columns:1fr 1fr}
+  .out:nth-child(3){border-left:0}
+  .out:nth-child(n+3){border-top:1px solid var(--bg-line)}
+  .steps,.loc-grid{grid-template-columns:1fr 1fr}
+  .ind-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  section{padding:64px 0}
+}
+@media(max-width:620px){
+  .wrap{padding:0 20px}
+  .svc-grid{grid-template-columns:1fr}
+  .plat-list{grid-template-columns:1fr}
+  .plat-detail{padding:28px 24px}
+  .plat-metrics{grid-template-columns:1fr}
+  .plat-metrics div+div{padding-left:0;border-left:0;border-top:1px solid var(--bg-line)}
+  .pipeline{grid-template-columns:1fr 1fr}
+  .cta{padding:44px 24px}
+  .out-grid,.steps,.loc-grid{grid-template-columns:1fr}
+  .out+.out{border-left:0;border-top:1px solid var(--bg-line)}
+  .swatches{grid-template-columns:1fr 1fr}
+  .hero-actions .btn{flex:1}
+  .names{font-size:17px;gap:12px 28px}
+  .dash{padding:22px}
+  .stat .value{font-size:32px}
+  .partner{padding:24px}
+}
+
+/* ===== Version selector ===== */
+.version-bar{background:#0a1628;color:#dbe5f2;padding:22px 0 24px;border-bottom:3px solid #0f766e}
+.version-bar .vb-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:16px}
+.version-bar h2{color:#fff;font-family:"Hanken Grotesk",sans-serif;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.version-bar .vb-head p{margin:4px 0 0;color:#9db2cc;font-size:14px;max-width:560px;line-height:1.55}
+.version-bar .vb-current{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;color:#7fc8bd;border:1px solid rgba(127,200,189,.45);padding:7px 12px;border-radius:999px;white-space:nowrap}
+.vgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.vbtn{text-align:left;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.16);color:#e8eff8;border-radius:14px;padding:16px;min-height:118px;transition:border-color .2s,background .2s,transform .2s}
+.vbtn:hover{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.09)}
+.vbtn:focus-visible,.float-switch button:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.vbtn[aria-pressed="true"]{border-color:#2dd4bf;background:rgba(45,212,191,.12);box-shadow:0 0 0 1px #2dd4bf inset}
+.vbtn .vnum{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.16em;color:#7fc8bd}
+.vbtn b{display:block;font-size:16px;line-height:1.25;margin:6px 0 5px;color:#fff}
+.vbtn small{display:block;color:#a9bcd4;font-size:12.5px;line-height:1.5}
+.vbtn .dots{display:flex;gap:6px;margin-bottom:10px}
+.vbtn .dots i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:block}
+.float-switch{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;background:rgba(10,22,40,.96);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px;display:flex;align-items:center;gap:4px;box-shadow:0 16px 40px -12px rgba(0,0,0,.45)}
+.float-switch span{color:#9db2cc;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.12em;padding:0 6px 0 10px}
+.float-switch button{background:transparent;border:0;color:#cbd8ea;border-radius:999px;min-height:40px;min-width:44px;padding:8px 11px;font-weight:800;font-size:13px}
+.float-switch button:hover{background:rgba(255,255,255,.12);color:#fff}
+.float-switch button[aria-pressed="true"]{background:#0f766e;color:#fff}
+body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(max-width:980px){.vgrid{grid-template-columns:repeat(2,1fr)}.vbtn:last-child{grid-column:span 2}}
+@media(max-width:560px){.vgrid{grid-template-columns:1fr 1fr}.vbtn{min-height:0;padding:14px}.vbtn small{font-size:12px}.float-switch{left:12px;right:12px;justify-content:center}.float-switch span{display:none}.float-switch button{flex:1}}
+
+/* ===== V2 Dark Boardroom ===== */
+html[data-theme="v2"]{--navy:#eef4fc;--navy-2:#ffffff;--ink:#e8eff8;--body:#a9bcd4;--muted:#7e93b0;--bg:#071426;--bg-soft:#0a1c33;--bg-line:rgba(255,255,255,.10);--line:rgba(255,255,255,.16);--teal:#2dd4bf;--teal-dark:#5eead4;--teal-soft:rgba(45,212,191,.13);--amber:#f2c14e;--amber-soft:rgba(242,193,78,.13);--radius:16px;--shadow:0 18px 40px -18px rgba(0,0,0,.6);--shadow-lg:0 28px 64px -24px rgba(0,0,0,.7)}
+html[data-theme="v2"] body{background:#071426}
+html[data-theme="v2"] header{background:rgba(7,20,38,.92)}
+html[data-theme="v2"] .hero{background:linear-gradient(180deg,#0a1e38,#071426)}
+html[data-theme="v2"] .dash,html[data-theme="v2"] .partner,html[data-theme="v2"] .svc,html[data-theme="v2"] .ind,html[data-theme="v2"] .loc,html[data-theme="v2"] .brand-sheet,html[data-theme="v2"] .skill,html[data-theme="v2"] .out-grid,html[data-theme="v2"] .plat-detail{background:#0d213d;color:var(--ink)}
+html[data-theme="v2"] .filter,html[data-theme="v2"] .burger,html[data-theme="v2"] .mobile-menu{background:#0d213d;color:var(--ink)}
+html[data-theme="v2"] .filter.active{background:#0f766e;border-color:#0f766e;color:#fff}
+html[data-theme="v2"] .btn-primary{background:#0f766e;color:#fff}html[data-theme="v2"] .btn-primary:hover{background:#14957f}
+html[data-theme="v2"] .btn-teal{background:#14b8a6;color:#04211d}
+html[data-theme="v2"] .partner-badge,html[data-theme="v2"] .platforms,html[data-theme="v2"] .cta,html[data-theme="v2"] footer{background:#04101f}
+html[data-theme="v2"] .partner-badge .pb-logo{color:#fff}
+html[data-theme="v2"] .bar{background:#1d3a5f}html[data-theme="v2"] .bar.hot{background:#2dd4bf}
+html[data-theme="v2"] .names{color:#5f7896}html[data-theme="v2"] .names span:hover{color:#fff}
+html[data-theme="v2"] .logo-mark{border-color:#2dd4bf;color:#2dd4bf}
+html[data-theme="v2"] .chip{border-color:rgba(45,212,191,.4)}
+html[data-theme="v2"] .svc li b,html[data-theme="v2"] .chart-head b,html[data-theme="v2"] .bs-rules b{color:#fff}
+html[data-theme="v2"] .swatch{border-color:rgba(255,255,255,.15)}
+
+/* ===== V3 Minimal Swiss ===== */
+html[data-theme="v3"]{--navy:#111111;--navy-2:#000000;--ink:#111111;--body:#444444;--muted:#777777;--bg:#ffffff;--bg-soft:#f4f4f4;--bg-line:#e2e2e2;--line:#111111;--teal:#d92323;--teal-dark:#b91c1c;--teal-soft:#fdecec;--amber:#111111;--amber-soft:#eeeeee;--radius:0px;--shadow:none;--shadow-lg:none}
+html[data-theme="v3"] body{font-family:Archivo,Helvetica,Arial,sans-serif}
+html[data-theme="v3"] h1,html[data-theme="v3"] h2,html[data-theme="v3"] h3,html[data-theme="v3"] .stat .value,html[data-theme="v3"] .out .big,html[data-theme="v3"] .loc .city,html[data-theme="v3"] .names,html[data-theme="v3"] .dash-head .t,html[data-theme="v3"] .partner-badge .pb-logo,html[data-theme="v3"] .partner-badge .pb-open,html[data-theme="v3"] .plat-btn b,html[data-theme="v3"] .plat-metrics b,html[data-theme="v3"] .hero-note span b{font-family:Archivo,Helvetica,Arial,sans-serif;font-weight:800;letter-spacing:-.035em}
+html[data-theme="v3"] h1 em,html[data-theme="v3"] h2 em{font-style:normal;color:#d92323}
+html[data-theme="v3"] .hero{background:#fff;border-bottom:3px solid #111}
+html[data-theme="v3"] header{background:#fff;border-bottom:2px solid #111}
+html[data-theme="v3"] .dash,html[data-theme="v3"] .partner,html[data-theme="v3"] .svc,html[data-theme="v3"] .ind,html[data-theme="v3"] .loc,html[data-theme="v3"] .brand-sheet,html[data-theme="v3"] .skill,html[data-theme="v3"] .out-grid,html[data-theme="v3"] .plat-detail,html[data-theme="v3"] .cta{border-radius:0;box-shadow:none;border:1.5px solid #111}
+html[data-theme="v3"] .btn,html[data-theme="v3"] .filter,html[data-theme="v3"] .chip,html[data-theme="v3"] .live,html[data-theme="v3"] .logo-mark,html[data-theme="v3"] .plat-btn,html[data-theme="v3"] .burger{border-radius:0}
+html[data-theme="v3"] .btn-primary,html[data-theme="v3"] .filter.active{background:#111;color:#fff}
+html[data-theme="v3"] .btn-teal{background:#d92323;color:#fff}
+html[data-theme="v3"] .partner-badge,html[data-theme="v3"] .platforms,html[data-theme="v3"] .cta,html[data-theme="v3"] footer{background:#111;border-radius:0}
+html[data-theme="v3"] .eyebrow,html[data-theme="v3"] .sec-tag{color:#d92323}
+html[data-theme="v3"] .bar{background:#ddd}html[data-theme="v3"] .bar.hot,html[data-theme="v3"] .bar.amber{background:#d92323}
+html[data-theme="v3"] .svc .need{font-family:Archivo,sans-serif;font-style:normal;font-weight:700}
+html[data-theme="v3"] .ind .ic,html[data-theme="v3"] .skill .num-badge{border-radius:0}
+html[data-theme="v3"] section{padding:72px 0}
+
+/* ===== V4 Warm Premium ===== */
+html[data-theme="v4"]{--navy:#173f35;--navy-2:#1f5245;--ink:#24352f;--body:#5d6b62;--muted:#8a948a;--bg:#fdfaf3;--bg-soft:#f5eedd;--bg-line:#e9dfc9;--line:#ddd0b4;--teal:#8a6d3b;--teal-dark:#6f5627;--teal-soft:#f3ead3;--amber:#b08a4f;--amber-soft:#f7efdb;--radius:20px;--shadow:0 14px 36px -16px rgba(90,70,30,.22);--shadow-lg:0 28px 60px -24px rgba(90,70,30,.30)}
+html[data-theme="v4"] body{background:#fdfaf3}
+html[data-theme="v4"] h1,html[data-theme="v4"] h2,html[data-theme="v4"] h3,html[data-theme="v4"] .stat .value,html[data-theme="v4"] .out .big,html[data-theme="v4"] .loc .city,html[data-theme="v4"] .names,html[data-theme="v4"] .dash-head .t{font-family:Lora,Georgia,serif}
+html[data-theme="v4"] header{background:rgba(253,250,243,.94)}
+html[data-theme="v4"] .hero{background:linear-gradient(180deg,#fdfaf3,#f5eedd)}
+html[data-theme="v4"] .dash,html[data-theme="v4"] .partner,html[data-theme="v4"] .svc,html[data-theme="v4"] .ind,html[data-theme="v4"] .loc,html[data-theme="v4"] .brand-sheet,html[data-theme="v4"] .skill,html[data-theme="v4"] .out-grid{background:#fffdf7}
+html[data-theme="v4"] .btn{border-radius:999px}
+html[data-theme="v4"] .btn-primary{background:#173f35;color:#fdfaf3}
+html[data-theme="v4"] .btn-teal{background:#8a6d3b;color:#fff}
+html[data-theme="v4"] .partner-badge,html[data-theme="v4"] .platforms,html[data-theme="v4"] .cta,html[data-theme="v4"] footer{background:#173f35}
+html[data-theme="v4"] .platforms .sec-tag,html[data-theme="v4"] .platforms h2 em,html[data-theme="v4"] .cta h2 em{color:#d9bc7a}
+html[data-theme="v4"] .bar{background:#e3d5b5}html[data-theme="v4"] .bar.hot{background:#7a9b8a}html[data-theme="v4"] .bar.amber{background:#b08a4f}
+html[data-theme="v4"] .logo-mark{border-radius:50%}
+
+/* ===== V5 Modern Tech ===== */
+html[data-theme="v5"]{--navy:#0a2a6b;--navy-2:#0b3a8f;--ink:#10233f;--body:#4b617d;--muted:#7d90a8;--bg:#eef2f7;--bg-soft:#e3ebf5;--bg-line:#d7e2ef;--line:#c9d8ea;--teal:#0066ff;--teal-dark:#0052cc;--teal-soft:#e1ecff;--amber:#00a3c4;--amber-soft:#e0f5fa;--radius:22px;--shadow:0 16px 38px -16px rgba(0,80,200,.20);--shadow-lg:0 30px 64px -24px rgba(0,80,200,.30)}
+html[data-theme="v5"] body{font-family:Manrope,system-ui,sans-serif;background:#eef2f7}
+html[data-theme="v5"] h1,html[data-theme="v5"] h2,html[data-theme="v5"] h3,html[data-theme="v5"] .stat .value,html[data-theme="v5"] .out .big,html[data-theme="v5"] .loc .city,html[data-theme="v5"] .names,html[data-theme="v5"] .dash-head .t,html[data-theme="v5"] .plat-btn b,html[data-theme="v5"] .plat-metrics b{font-family:Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:-.03em}
+html[data-theme="v5"] h1 em,html[data-theme="v5"] h2 em{font-style:normal;color:#0066ff}
+html[data-theme="v5"] header{background:rgba(255,255,255,.78)}
+html[data-theme="v5"] .hero{background:linear-gradient(135deg,#dbeafe 0%,#eef2f7 55%,#cffafe 100%)}
+html[data-theme="v5"] .dash,html[data-theme="v5"] .partner,html[data-theme="v5"] .svc,html[data-theme="v5"] .ind,html[data-theme="v5"] .loc,html[data-theme="v5"] .brand-sheet,html[data-theme="v5"] .skill,html[data-theme="v5"] .out-grid,html[data-theme="v5"] .plat-detail{background:rgba(255,255,255,.78);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:24px}
+html[data-theme="v5"] .btn{border-radius:999px}
+html[data-theme="v5"] .btn-primary{background:#0066ff;color:#fff}
+html[data-theme="v5"] .btn-teal{background:#00a3c4;color:#fff}
+html[data-theme="v5"] .partner-badge,html[data-theme="v5"] .platforms,html[data-theme="v5"] .cta,html[data-theme="v5"] footer{background:#0a2a6b}
+html[data-theme="v5"] .platforms .sec-tag,html[data-theme="v5"] .platforms h2 em,html[data-theme="v5"] .cta h2 em{color:#67e8f9}
+html[data-theme="v5"] .bar{background:#bfd7f5}html[data-theme="v5"] .bar.hot{background:#38bdf8}html[data-theme="v5"] .bar.amber{background:#0066ff}
+html[data-theme="v5"] .logo-mark{border-radius:12px;background:#0066ff;border-color:#0066ff;color:#fff}
+html[data-theme="v5"] .svc .need{font-family:Manrope,sans-serif;font-style:normal;font-weight:700}
+html[data-theme="v5"] .filter{background:rgba(255,255,255,.8)}
+html[data-theme="v5"] .filter.active{background:#0066ff;border-color:#0066ff}
+
+</style>
+</head>
+<body>
+
+
+<div class="version-bar" aria-label="Choose a design version">
+  <div class="wrap">
+    <div class="vb-head">
+      <div><h2>Choose your design version</h2><p>Same Ideas2IT content, five complete styles. Tap a version — colours, typography, cards, navigation and hero change across the whole page.</p></div>
+      <span class="vb-current" id="vbCurrent">NOW VIEWING · V1 ELEGANT CORPORATE</span>
+    </div>
+    <div class="vgrid" role="group" aria-label="Design versions">
+      <button class="vbtn" data-version="v1" aria-pressed="true"><span class="dots"><i style="background:#ffffff"></i><i style="background:#0b1f3a"></i><i style="background:#0f766e"></i></span><span class="vnum">VERSION 1</span><b>Elegant Corporate</b><small>White &amp; navy, serif headings, quiet boardroom polish.</small></button>
+      <button class="vbtn" data-version="v2" aria-pressed="false"><span class="dots"><i style="background:#071426"></i><i style="background:#0f766e"></i><i style="background:#f2c14e"></i></span><span class="vnum">VERSION 2</span><b>Dark Boardroom</b><small>Deep navy dashboard, teal signals, premium night mode.</small></button>
+      <button class="vbtn" data-version="v3" aria-pressed="false"><span class="dots"><i style="background:#ffffff"></i><i style="background:#111111"></i><i style="background:#d92323"></i></span><span class="vnum">VERSION 3</span><b>Minimal Swiss</b><small>Strict grid, black &amp; red, sharp corners, bold sans.</small></button>
+      <button class="vbtn" data-version="v4" aria-pressed="false"><span class="dots"><i style="background:#fdfaf3"></i><i style="background:#173f35"></i><i style="background:#b08a4f"></i></span><span class="vnum">VERSION 4</span><b>Warm Premium</b><small>Cream, deep green &amp; bronze, classic serif warmth.</small></button>
+      <button class="vbtn" data-version="v5" aria-pressed="false"><span class="dots"><i style="background:#eef2f7"></i><i style="background:#0066ff"></i><i style="background:#00c2e8"></i></span><span class="vnum">VERSION 5</span><b>Modern Tech</b><small>Light grey, electric blue, rounded glass cards.</small></button>
+    </div>
+  </div>
+</div>
+<div class="float-switch" role="group" aria-label="Switch design version">
+  <span>VERSION</span>
+  <button data-version="v1" aria-pressed="true" aria-label="Version 1 Elegant Corporate">V1</button>
+  <button data-version="v2" aria-pressed="false" aria-label="Version 2 Dark Boardroom">V2</button>
+  <button data-version="v3" aria-pressed="false" aria-label="Version 3 Minimal Swiss">V3</button>
+  <button data-version="v4" aria-pressed="false" aria-label="Version 4 Warm Premium">V4</button>
+  <button data-version="v5" aria-pressed="false" aria-label="Version 5 Modern Tech">V5</button>
+</div>
+<div class="proto"><b>Prototype</b> Concept redesign for review — not the live Ideas2IT website.</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Ideas2IT prototype home">
+      <span class="logo-mark">i2</span>
+      <span class="logo-name">Ideas2IT<small>REDESIGN PROTOTYPE</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#platforms">AI Platforms</a>
+      <a href="#outcomes">Outcomes</a>
+      <a href="#industries">Industries</a>
+      <a href="#locations">Locations</a>
+      <a href="#method">Design Method</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="https://www.ideas2it.com/" target="_blank" rel="noopener">Live site ↗</a>
+      <a class="btn btn-primary" href="#contact">Contact Us</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="#services">Services</a><a href="#platforms">AI Platforms</a><a href="#outcomes">Outcomes</a>
+    <a href="#industries">Industries</a><a href="#locations">Locations</a><a href="#method">Design Method</a>
+    <a href="#contact">Contact Us</a>
+  </nav>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">OpenAI Select Partner</span>
+      <h1>AI transformation, engineered with <em>accountability.</em></h1>
+      <p class="lede">Platform-led AI transformation and custom software for enterprises, mid-market companies, ambitious startups and private-equity portfolios — delivered by 700+ forward-deployed engineers, with every commitment measured.</p>
+      <div class="hero-actions">
+        <a class="btn btn-teal" href="#platforms">Explore our platforms</a>
+        <a class="btn btn-ghost" href="#contact">Request an assessment</a>
+      </div>
+      <div class="hero-note">
+        <span><b class="num">99%</b>Client renewal</span>
+        <span><b class="num">15+</b>Years of delivery</span>
+        <span><b class="num">200+</b>Companies served</span>
+      </div>
+    </div>
+
+    <div class="dash" id="dash" aria-label="Delivery overview">
+      <div class="dash-head">
+        <div><div class="t">Delivery at a glance</div><div class="s">IDEAS2IT · ENGAGEMENT OVERVIEW</div></div>
+        <span class="live">PROTOTYPE</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><div class="label">Client renewal</div><div class="value num"><span data-count="99">99</span><i>%</i></div><div class="sub">Across 15 years and 200+ companies</div></div>
+        <div class="stat"><div class="label">Engineers</div><div class="value num"><span data-count="700">700</span><i>+</i></div><div class="sub">Domain-matched before deployment</div></div>
+        <div class="stat"><div class="label">Faster delivery</div><div class="value num">50–70<span class="a">%</span></div><div class="sub">Versus conventional engineering teams</div></div>
+        <div class="stat"><div class="label">Years shipping</div><div class="value num"><span data-count="15">15</span><i>+</i></div><div class="sub">Enterprises and mid-market companies</div></div>
+      </div>
+      <div class="chart">
+        <div class="chart-head"><b>Delivery velocity by quarter</b><span>PLATFORM-LED</span></div>
+        <div class="bars" aria-hidden="true">
+          <div class="bar" style="height:32%"></div><div class="bar" style="height:44%"></div>
+          <div class="bar" style="height:40%"></div><div class="bar" style="height:58%"></div>
+          <div class="bar hot" style="height:66%"></div><div class="bar hot" style="height:78%"></div>
+          <div class="bar amber" style="height:92%"></div>
+        </div>
+        <div class="chart-foot"><span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span><span>Q5</span><span>Q6</span><span>NOW</span></div>
+      </div>
+      <div class="pipeline">
+        <div class="pipe"><b>Discover</b><span class="ok">PLATFORM</span><br>Explayn analysis</div>
+        <div class="pipe"><b>Build</b><span class="ok">PLATFORM</span><br>Anticlock AI</div>
+        <div class="pipe"><b>Modernize</b><span class="ok">PLATFORM</span><br>LegacyLeap</div>
+        <div class="pipe"><b>Verify</b><span class="ok">PLATFORM</span><br>Qadence QA</div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap trusted">
+    <p>Trusted by leaders who needed a partner with skin in the game</p>
+    <div class="names"><span>Medtronic</span><span>Microsoft</span><span>Facebook</span><span>Bloomberg</span><span>Netsmart</span><span>Mayo Clinic</span><span>Oportun</span><span>IKEA</span></div>
+  </div>
+</div>
+
+<!-- PARTNER -->
+<section style="padding-bottom:8px">
+  <div class="wrap">
+    <div class="partner">
+      <div class="partner-badge">
+        <div class="pb-logo">ideas<span>2IT</span></div>
+        <hr>
+        <div class="pb-open">OpenAI<br>Select Partner</div>
+        <div class="pb-sub">OpenAI Partner Network</div>
+      </div>
+      <div>
+        <span class="chip">OpenAI Select Partner</span>
+        <h2>Building with <em>OpenAI</em>, as a Select Partner.</h2>
+        <p>Ideas2IT has been named an OpenAI Select Partner. As part of the OpenAI Partner Network, the team helps enterprises build, deploy and scale AI solutions on OpenAI models — responsibly, with governance and measurable value. Select status brings early access and direct OpenAI support, so new capabilities reach client systems as soon as they exist.</p>
+        <a class="btn btn-primary" href="https://www.ideas2it.com/partnership/openai" target="_blank" rel="noopener">Learn more on the live site →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-tag">Services</div>
+    <div class="sec-head">
+      <h2>What does your roadmap <em>require?</em></h2>
+      <p>Each service is backed by a dedicated AI platform, compressing timelines on every engagement. Filter by the challenge you recognise.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter services">
+      <button class="filter active" data-filter="all">All services</button>
+      <button class="filter" data-filter="build">Build</button>
+      <button class="filter" data-filter="ai">AI &amp; Data</button>
+      <button class="filter" data-filter="modernize">Modernize</button>
+    </div>
+    <div class="svc-grid" id="svcGrid">
+      <article class="svc" data-cat="build">
+        <span class="need">“You need to build something real, fast.”</span>
+        <div class="powered">Powered by Anticlock AI · Qadence · Explayn</div>
+        <h3>Custom Software Development</h3>
+        <ul>
+          <li><b>Product &amp; web apps:</b> forward-deployed engineers own your full build from day one</li>
+          <li><b>Mobile &amp; enterprise software:</b> iOS, Android and enterprise platforms, built and owned by FDEs</li>
+          <li><b>MVP development:</b> working software in users' hands, fast</li>
+          <li><b>AI-powered QA:</b> 70% of test cases auto-generated, plugged into your CI/CD</li>
+        </ul>
+      </article>
+      <article class="svc" data-cat="ai">
+        <span class="need">“You need AI in production, not in a deck.”</span>
+        <div class="powered">Powered by Explayn</div>
+        <h3>AI &amp; Agentic Development</h3>
+        <ul>
+          <li><b>AI strategy &amp; use cases:</b> know where AI creates value before you spend a dollar</li>
+          <li><b>AI technology blueprint:</b> what to build, how it connects, how to govern it</li>
+          <li><b>Agentic AI:</b> agents that reason, plan and execute — shipped in 60–90 days</li>
+          <li><b>Governance &amp; MLOps:</b> AI your team, auditors and board can trust at scale</li>
+        </ul>
+      </article>
+      <article class="svc" data-cat="modernize">
+        <span class="need">“Your legacy systems are expensive technical debt.”</span>
+        <div class="powered">Powered by LegacyLeap · Migratix · LeapDataOS</div>
+        <h3>Legacy Application Modernization</h3>
+        <ul>
+          <li><b>Application modernization:</b> ~50–70% faster than conventional approaches</li>
+          <li><b>Frontend modernization:</b> legacy UI rebuilt on a modern stack in half the time</li>
+          <li><b>Database modernization:</b> Oracle, SQL Server and legacy databases migrated safely</li>
+          <li><b>ETL modernization:</b> legacy pipelines converted with 60% efficiency gains</li>
+        </ul>
+      </article>
+      <article class="svc" data-cat="ai">
+        <span class="need">“Your data is fragmented, siloed, not AI-ready.”</span>
+        <div class="powered">Powered by Migratix · LeapDataOS</div>
+        <h3>Data Engineering</h3>
+        <ul>
+          <li><b>Data strategy &amp; governance:</b> clarity on what stands between you and AI readiness</li>
+          <li><b>Pipelines:</b> reliable batch and streaming data infrastructure</li>
+          <li><b>Lakes &amp; warehouses:</b> Snowflake, Databricks or BigQuery platforms</li>
+          <li><b>Migration:</b> legacy ETL and warehouse estates converted to cloud pipelines</li>
+        </ul>
+      </article>
+      <article class="svc" data-cat="ai">
+        <span class="need">“Your business is data-rich and insight-poor.”</span>
+        <div class="powered">Powered by DataStoryHub</div>
+        <h3>Business Intelligence &amp; Analytics</h3>
+        <ul>
+          <li><b>BI strategy:</b> a foundation built for your entire business</li>
+          <li><b>Dashboards &amp; reporting:</b> built on the metrics that actually matter</li>
+          <li><b>BI migration:</b> move off Tableau or Looker without losing a report</li>
+          <li><b>Conversational BI:</b> answers from live enterprise data, in plain English</li>
+        </ul>
+      </article>
+      <article class="svc" data-cat="build">
+        <span class="need">“QA is a bottleneck on every release.”</span>
+        <div class="powered">Powered by Qadence</div>
+        <h3>AI-Powered QA</h3>
+        <ul>
+          <li><b>QA as a service:</b> domain-aware specialists plus an agentic platform</li>
+          <li><b>Agentic test generation:</b> 70% of cases auto-generated across all flows</li>
+          <li><b>CI/CD testing:</b> quality gates on every build, no pipeline slowdown</li>
+          <li><b>Regression &amp; smoke:</b> every release scanned before it reaches users</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="platforms" id="platforms">
+  <div class="wrap">
+    <div class="sec-tag">Proprietary AI Platforms</div>
+    <div class="sec-head">
+      <h2>Platforms do the heavy lifting. <em>Engineers do the judging.</em></h2>
+      <p>Proprietary platforms handle the highest-cost phases — discovery, analysis, architecture, test generation — freeing engineers for work that needs human judgment. Select a platform to inspect it.</p>
+    </div>
+    <div class="plat-layout">
+      <div class="plat-list" id="platList" role="tablist" aria-label="AI platforms"></div>
+      <div class="plat-detail" id="platDetail" role="tabpanel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section id="outcomes">
+  <div class="wrap">
+    <div class="sec-tag">Outcomes</div>
+    <div class="sec-head">
+      <h2>The numbers leadership <em>actually checks.</em></h2>
+      <p>Public figures from Ideas2IT, presented plainly: one number, one meaning, nothing decorating the signal.</p>
+    </div>
+    <div class="out-grid">
+      <div class="out"><div class="big num"><span data-count="99">99</span><i>%</i></div><p>Client renewal rate across 15 years and 200+ companies</p><div class="meter"><i data-w="99" style="width:99%"></i></div></div>
+      <div class="out"><div class="big num"><span data-count="700">700</span><i>+</i></div><p>Forward-deployed engineers, domain-matched before deployment begins</p><div class="meter"><i data-w="88" style="width:88%"></i></div></div>
+      <div class="out"><div class="big num">50–70<span class="a">%</span></div><p>Faster delivery than conventional engineering teams</p><div class="meter amber"><i data-w="70" style="width:70%"></i></div></div>
+      <div class="out"><div class="big num"><span data-count="15">15</span><i>+</i></div><p>Years shipping across enterprises and mid-market companies</p><div class="meter"><i data-w="75" style="width:75%"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="industries" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-tag">Industries</div>
+    <div class="sec-head">
+      <h2>Regulated, high-value <em>workflows first.</em></h2>
+      <p>Production AI and modernization where governance is not optional — the sectors Ideas2IT publicly highlights for OpenAI-based work.</p>
+    </div>
+    <div class="ind-grid">
+      <div class="ind"><div class="ic">✚</div><h3>Healthcare &amp; Life Sciences</h3><p>Deep domain bench, HIPAA-aware delivery, and clients such as Medtronic, Netsmart and Mayo Clinic on the public roster.</p></div>
+      <div class="ind"><div class="ic">◈</div><h3>Financial Services</h3><p>AI agents and modernization for regulated workflows — with human approval steps and audit trails built in.</p></div>
+      <div class="ind"><div class="ic">⚙</div><h3>Manufacturing &amp; Enterprise</h3><p>Legacy estates, fragmented data and slow QA turned into cloud-native, AI-ready platforms that ship.</p></div>
+    </div>
+
+    <div style="height:80px"></div>
+    <div class="sec-tag">How an engagement runs</div>
+    <div class="sec-head"><h2>Four stages. <em>No black box.</em></h2></div>
+    <div class="steps">
+      <div class="step"><div class="n">STAGE 01</div><h3>Assess</h3><p>Roadmap, data and legacy estate mapped against AI readiness — before any sprint begins.</p></div>
+      <div class="step"><div class="n">STAGE 02</div><h3>Blueprint</h3><p>Architecture, governance and success metrics agreed with leadership, in writing.</p></div>
+      <div class="step"><div class="n">STAGE 03</div><h3>Build</h3><p>Forward-deployed engineers ship with platform acceleration and senior review on every change.</p></div>
+      <div class="step"><div class="n">STAGE 04</div><h3>Scale</h3><p>Production hardening, MLOps, QA gates and adoption tracking — measured against baseline.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section id="locations" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-tag">Locations</div>
+    <div class="sec-head">
+      <h2>One team, <em>four time zones</em> of coverage.</h2>
+      <p>Headquartered in the Dallas area, with delivery centres across Mexico and India.</p>
+    </div>
+    <div class="loc-grid">
+      <div class="loc hq"><div class="city">Dallas, Texas</div><div class="role">Headquarters · USA</div><p>Client leadership, forward-deployed engineering and partner programs, anchored in the Dallas–Plano area.</p></div>
+      <div class="loc"><div class="city">Mexico</div><div class="role">Nearshore Delivery</div><p>Same-time-zone engineering capacity for North American product and platform teams.</p></div>
+      <div class="loc"><div class="city">Chennai</div><div class="role">Delivery Centre · India</div><p>Product engineering, AI platform development and enterprise application teams.</p></div>
+      <div class="loc"><div class="city">Bangalore</div><div class="role">Delivery Centre · India</div><p>Data, cloud and agentic AI engineering with deep enterprise domain coverage.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD / BRAND SHEET -->
+<section class="method" id="method">
+  <div class="wrap">
+    <div class="sec-tag">How this redesign was built</div>
+    <div class="sec-head">
+      <h2>The dashboard-book method, <em>applied to a whole site.</em></h2>
+      <p>Three skills from Sabari's dashboard book: a library mindset, a one-page brand sheet, and deploy discipline. Here is the actual brand sheet driving this page.</p>
+    </div>
+    <div class="method-grid">
+      <div class="brand-sheet">
+        <h3>Brand sheet — Ideas2IT prototype</h3>
+        <div class="bs-sub">One page. Every colour, font and rule below is used verbatim in this build.</div>
+        <div class="swatches">
+          <div class="swatch" style="background:var(--navy);color:var(--bg)">Primary<span>THEME</span></div>
+          <div class="swatch" style="background:var(--teal);color:#fff">Accent<span>THEME</span></div>
+          <div class="swatch" style="background:var(--amber);color:#fff">Secondary<span>THEME</span></div>
+          <div class="swatch" style="background:var(--bg-soft);color:var(--body)">Surface<span>THEME</span></div>
+        </div>
+        <ul class="bs-rules">
+          <li><b>Type:</b> Newsreader serif headings · Hanken Grotesk body · IBM Plex Mono labels</li>
+          <li><b>Numbers:</b> tabular figures, set large in serif</li>
+          <li><b>Cards:</b> 14px radius, hairline borders, soft shadows only</li>
+          <li><b>Buttons:</b> navy primary, teal for key actions, quiet ghost secondary</li>
+          <li><b>Never:</b> purple gradients, loud gimmicks, generic AI templates</li>
+          <li><b>Tone:</b> calm, premium, enterprise — whitespace does the talking</li>
+        </ul>
+      </div>
+      <div class="skills">
+        <div class="skill"><div class="num-badge">1</div><div><h3>Library skill — real components</h3><p>Refined spacing, typography and restrained interactions: animated counters, filterable services and inspectable platform tabs — nothing playful for its own sake.</p></div></div>
+        <div class="skill"><div class="num-badge">2</div><div><h3>Branding skill — one-page sheet</h3><p>Deep navy, restrained teal and a muted amber accent on white — applied consistently so the site reads as one considered corporate identity.</p></div></div>
+        <div class="skill"><div class="num-badge">3</div><div><h3>Deploy skill — fast &amp; honest</h3><p>A single self-contained page, responsive at phone and desktop widths, accessible targets, and clearly labelled as a prototype — not the live site.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact">
+  <div class="wrap">
+    <div class="cta">
+      <span class="chip">Free assessment</span>
+      <h2>Bring us the roadmap. <em>We'll bring the evidence.</em></h2>
+      <p>Tell Ideas2IT where AI, modernization or data is stuck — and get an engineering-led assessment, not a sales deck. This prototype links to the real company site.</p>
+      <div class="row">
+        <a class="btn btn-light" href="https://www.ideas2it.com/" target="_blank" rel="noopener">Visit ideas2it.com →</a>
+        <a class="btn btn-outline-light" href="https://www.ideas2it.com/partnership/openai" target="_blank" rel="noopener">OpenAI partnership</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top" style="margin-bottom:18px"><span class="logo-mark">i2</span><span class="logo-name">Ideas2IT<small>REDESIGN PROTOTYPE</small></span></a>
+        <p style="font-size:14.5px;max-width:320px;line-height:1.75;margin:0">Platform-led AI transformation and custom software development partner — concept redesign for review.</p>
+      </div>
+      <div><h4>Services</h4><a href="#services">Custom Software</a><a href="#services">AI &amp; Agentic</a><a href="#services">Modernization</a><a href="#services">Data Engineering</a></div>
+      <div><h4>Company</h4><a href="#platforms">AI Platforms</a><a href="#outcomes">Outcomes</a><a href="#locations">Locations</a><a href="#method">Design Method</a></div>
+      <div><h4>Real site</h4><a href="https://www.ideas2it.com/" target="_blank" rel="noopener">ideas2it.com ↗</a><a href="https://www.ideas2it.com/partnership/openai" target="_blank" rel="noopener">OpenAI Select Partner ↗</a><a href="https://www.ideas2it.com/ideas2it-named-an-openai-select-partner" target="_blank" rel="noopener">Partner announcement ↗</a></div>
+    </div>
+    <div class="foot-note">
+      <span>Prototype redesign — not affiliated with or published by Ideas2IT. Company facts sourced from ideas2it.com public pages, Dec 2026.</span>
+      <span class="mono">DALLAS · MEXICO · CHENNAI · BANGALORE</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+
+  /* version switcher */
+  var versionNames={v1:'V1 ELEGANT CORPORATE',v2:'V2 DARK BOARDROOM',v3:'V3 MINIMAL SWISS',v4:'V4 WARM PREMIUM',v5:'V5 MODERN TECH'};
+  function setVersion(v,updateHash){
+    if(!versionNames[v])v='v1';
+    document.documentElement.setAttribute('data-theme',v);
+    document.querySelectorAll('[data-version]').forEach(function(b){
+      b.setAttribute('aria-pressed',b.getAttribute('data-version')===v?'true':'false');
+    });
+    var cur=document.getElementById('vbCurrent');
+    if(cur)cur.textContent='NOW VIEWING · '+versionNames[v];
+    if(updateHash){try{history.replaceState(null,'','#'+v);}catch(e){}}
+  }
+  document.querySelectorAll('[data-version]').forEach(function(b){
+    b.addEventListener('click',function(){setVersion(b.getAttribute('data-version'),true);});
+  });
+  var initial=(location.hash||'').replace('#','');
+  setVersion(versionNames[initial]?initial:'v1',false);
+
+  var burger=document.getElementById('burger'),menu=document.getElementById('mobileMenu');
+  burger.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.textContent=open?'✕':'☰';
+  });
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('open');burger.textContent='☰';}});
+
+  function animateCount(el){
+    var target=+el.getAttribute('data-count'),start=null;
+    function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/1100,1);
+      el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+      if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting)return;
+      en.target.querySelectorAll('[data-count]').forEach(function(c){if(!c.dataset.done){c.dataset.done=1;animateCount(c);}});
+      en.target.querySelectorAll('.meter i').forEach(function(m){m.style.width=m.getAttribute('data-w')+'%';});
+      io.unobserve(en.target);
+    });
+  },{threshold:.18});
+  document.querySelectorAll('.dash,.out').forEach(function(el){io.observe(el);});
+
+  var filters=document.querySelectorAll('.filter'),cards=document.querySelectorAll('.svc');
+  filters.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      filters.forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      var f=btn.getAttribute('data-filter');
+      cards.forEach(function(c){
+        c.classList.toggle('hide',f!=='all'&&c.getAttribute('data-cat')!==f);
+      });
+    });
+  });
+
+  var platforms=[
+    {name:'Anticlock AI',tag:'AI-native delivery',desc:'The AI engineering platform used on every Ideas2IT project. Agents write code against an approved spec, grounded in your codebase and standards, while senior engineers review every change.',m:[['2x','faster builds'],['50%','less time & cost'],['Every','project, by default']]},
+    {name:'Explayn',tag:'Discovery & AI analysis',desc:'Turns ambiguous roadmaps into buildable blueprints: use-case analysis, architecture decisions and governance — before a sprint begins or a dollar is spent building.',m:[['60–90','days to agents'],['Blueprint','before build'],['Governed','by design']]},
+    {name:'LegacyLeap',tag:'App modernization',desc:'Modernizes legacy applications roughly 50–70% faster than conventional rewrites, rebuilding legacy frontends on modern stacks with agents doing the repetitive lifting.',m:[['50–70%','faster'],['½ time','frontend rebuild'],['0','production surprises']]},
+    {name:'Migratix',tag:'Data & DB migration',desc:'Migrates Oracle, SQL Server and legacy databases and ETL estates to modern cloud pipelines — the unglamorous work that makes everything AI-ready.',m:[['60%','ETL efficiency gain'],['Cloud','native pipelines'],['Safe','cutover']]},
+    {name:'LeapDataOS',tag:'Data platform',desc:'Data lakes, warehouses and pipeline infrastructure across Snowflake, Databricks and BigQuery — one governed foundation your whole organisation can run on.',m:[['Batch','+ streaming'],['Governed','data strategy'],['AI-ready','by default']]},
+    {name:'DataStoryHub',tag:'BI & conversational analytics',desc:'Dashboards your business actually uses, plus conversational BI: plain-English answers from live enterprise data the moment a decision needs them.',m:[['Live','enterprise data'],['Plain','English answers'],['No','lost reports']]},
+    {name:'Qadence',tag:'AI-powered QA',desc:'Agentic test generation across functional, regression, integration and edge-case flows, with quality gates on every build inside your existing CI/CD pipeline.',m:[['70%','tests auto-generated'],['Every','build gated'],['2x','QA output']]}
+  ];
+  var list=document.getElementById('platList'),detail=document.getElementById('platDetail');
+  function renderDetail(p){
+    detail.innerHTML='<span class="chip">'+p.tag+'</span><h3>'+p.name+'</h3><p>'+p.desc+'</p>'+
+      '<div class="plat-metrics">'+p.m.map(function(x){return '<div><b class="num">'+x[0]+'</b><span>'+x[1]+'</span></div>';}).join('')+'</div>';
+  }
+  platforms.forEach(function(p,i){
+    var b=document.createElement('button');
+    b.className='plat-btn'+(i===0?' active':'');
+    b.setAttribute('role','tab');
+    b.innerHTML='<span><b>'+p.name+'</b><small>'+p.tag+'</small></span><span class="arrow">→</span>';
+    b.addEventListener('click',function(){
+      list.querySelectorAll('.plat-btn').forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active');renderDetail(p);
+    });
+    list.appendChild(b);
+  });
+  renderDetail(platforms[0]);
+})();
+</script>
+</body>
+</html>
